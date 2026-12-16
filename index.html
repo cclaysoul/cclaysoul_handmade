@@ -6,76 +6,136 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="theme-color" content="#3b2f2a">
-  <title>Terre de Bougies · Buscador</title>
+  <meta name="theme-color" content="#2a1f1a">
+  <title>🕯️ Terre de Bougies</title>
   <style>
+    :root {
+      --bg:        #f4ede3;
+      --bg2:       #ede3d6;
+      --header:    #2a1f1a;
+      --card:      #ffffff;
+      --gold:      #c9943a;
+      --gold-soft: #f0deb0;
+      --text:      #231a14;
+      --text2:     #7a6050;
+      --text3:     #a08060;
+      --shadow:    rgba(60,30,10,.10);
+      --mark:      #ffe170;
+      --chip-off:  #4a3830;
+      --chip-on:   #c9943a;
+      --radius:    18px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg:        #1a1210;
+        --bg2:       #221815;
+        --header:    #120d0a;
+        --card:      #2a1f1a;
+        --gold:      #d4a84b;
+        --gold-soft: #3d2e18;
+        --text:      #f0e6d8;
+        --text2:     #a08878;
+        --text3:     #c9a070;
+        --shadow:    rgba(0,0,0,.35);
+        --mark:      #7a5a10;
+        --chip-off:  #3a2820;
+        --chip-on:   #d4a84b;
+      }
+    }
+
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Roboto", "Segoe UI", sans-serif;
-      background: #f6f1ea;
-      color: #2b2420;
-      /* evita rebote en iOS */
+      background: var(--bg);
+      color: var(--text);
       overscroll-behavior: none;
     }
 
+    /* ── HEADER ── */
     header {
       position: sticky;
       top: 0;
-      background: #3b2f2a;
+      background: var(--header);
       color: #fff;
-      padding: 14px 16px 10px;
-      /* zona segura para notch / Dynamic Island */
-      padding-top: max(14px, env(safe-area-inset-top));
+      padding: 16px 16px 12px;
+      padding-top: max(16px, env(safe-area-inset-top));
       padding-left: max(16px, env(safe-area-inset-left));
       padding-right: max(16px, env(safe-area-inset-right));
       z-index: 10;
-      box-shadow: 0 2px 8px rgba(0,0,0,.2);
+      box-shadow: 0 3px 16px rgba(0,0,0,.35);
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
     }
 
     h1 {
-      font-size: 18px;
-      margin: 0 0 10px;
+      font-size: 17px;
+      margin: 0;
       font-weight: 700;
-      letter-spacing: .4px;
+      letter-spacing: .3px;
+      line-height: 1.2;
+    }
+    h1 small {
+      display: block;
+      font-size: 11px;
+      font-weight: 400;
+      opacity: .6;
+      letter-spacing: .8px;
+      text-transform: uppercase;
+      margin-top: 2px;
     }
 
-    /* Campo de búsqueda — grande para dedos */
-    .search-wrap {
-      position: relative;
+    #n {
+      font-size: 11px;
+      opacity: .6;
+      white-space: nowrap;
+      margin-left: 10px;
     }
+
+    /* ── BUSCADOR ── */
+    .search-wrap { position: relative; }
+
     .search-wrap svg {
       position: absolute;
-      left: 13px;
+      left: 14px;
       top: 50%;
       transform: translateY(-50%);
-      opacity: .5;
+      opacity: .45;
       pointer-events: none;
     }
+
     input#q {
       width: 100%;
-      font-size: 16px; /* ≥16px evita zoom automático en iOS */
-      padding: 12px 40px 12px 40px;
+      font-size: 16px;
+      padding: 11px 42px 11px 42px;
       border-radius: 12px;
       border: 0;
       outline: none;
-      background: #fff;
-      color: #2b2420;
+      background: rgba(255,255,255,.12);
+      color: #fff;
       -webkit-appearance: none;
       appearance: none;
     }
+    input#q::placeholder { color: rgba(255,255,255,.45); }
+
     #clear {
       position: absolute;
-      right: 10px;
+      right: 11px;
       top: 50%;
       transform: translateY(-50%);
-      background: #bbb;
+      background: rgba(255,255,255,.25);
       border: 0;
       border-radius: 50%;
-      width: 20px;
-      height: 20px;
-      font-size: 12px;
+      width: 22px;
+      height: 22px;
+      font-size: 11px;
       color: #fff;
       cursor: pointer;
       display: none;
@@ -85,14 +145,37 @@
     }
     #clear.visible { display: flex; }
 
-    /* Chips de marca */
+    /* ── TABS ── */
+    .tabs {
+      display: flex;
+      gap: 4px;
+      margin-top: 10px;
+    }
+    .tab {
+      flex: 1;
+      background: rgba(255,255,255,.1);
+      color: rgba(255,255,255,.65);
+      border: 0;
+      border-radius: 8px;
+      padding: 7px 4px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: background .15s, color .15s;
+      font-weight: 500;
+    }
+    .tab.on {
+      background: var(--gold);
+      color: #1a1008;
+      font-weight: 700;
+    }
+
+    /* ── CHIPS ── */
     .chips {
       display: flex;
       gap: 6px;
       overflow-x: auto;
-      margin-top: 10px;
-      padding-bottom: 4px;
-      /* scroll suave en iOS */
+      margin-top: 8px;
+      padding-bottom: 2px;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
     }
@@ -100,100 +183,143 @@
 
     .chip {
       flex: none;
-      background: #5a4a42;
-      color: #fff;
+      background: var(--chip-off);
+      color: rgba(255,255,255,.8);
       border: 0;
       border-radius: 20px;
-      padding: 7px 14px;
-      font-size: 13px;
+      padding: 6px 13px;
+      font-size: 12px;
       cursor: pointer;
-      /* área mínima táctil */
-      min-height: 36px;
+      min-height: 32px;
       white-space: nowrap;
-      transition: background .15s;
+      transition: background .15s, color .15s;
     }
-    .chip.on { background: #d9a65b; color: #2b2420; font-weight: 600; }
+    .chip.on {
+      background: var(--gold);
+      color: #1a1008;
+      font-weight: 700;
+    }
 
-    #n { font-size: 12px; opacity: .75; margin-top: 8px; }
-
-    /* Listado */
+    /* ── MAIN ── */
     main {
-      padding: 12px 12px;
+      padding: 14px 12px;
       padding-left: max(12px, env(safe-area-inset-left));
       padding-right: max(12px, env(safe-area-inset-right));
-      /* espacio extra al fondo para barra de gestos */
-      padding-bottom: max(20px, env(safe-area-inset-bottom));
+      padding-bottom: max(24px, env(safe-area-inset-bottom));
     }
 
+    /* ── CARD ── */
     .card {
-      background: #fff;
-      border-radius: 16px;
+      background: var(--card);
+      border-radius: var(--radius);
       padding: 14px 16px;
       margin-bottom: 10px;
-      box-shadow: 0 1px 4px rgba(0,0,0,.08);
-      /* feedback táctil */
+      box-shadow: 0 2px 8px var(--shadow);
       cursor: default;
-      transition: transform .1s, box-shadow .1s;
+      transition: transform .12s, box-shadow .12s;
+      border-left: 4px solid var(--card-accent, var(--gold));
     }
     .card:active {
-      transform: scale(.985);
-      box-shadow: 0 1px 2px rgba(0,0,0,.06);
+      transform: scale(.982);
+      box-shadow: 0 1px 3px var(--shadow);
     }
 
     .top { display: flex; align-items: flex-start; gap: 12px; }
 
     .code {
-      background: #d9a65b;
-      color: #2b2420;
-      font-weight: 700;
+      background: var(--gold-soft);
+      color: var(--gold);
+      font-weight: 800;
       border-radius: 10px;
       padding: 7px 10px;
-      font-size: 14px;
-      min-width: 54px;
+      font-size: 13px;
+      min-width: 52px;
       text-align: center;
       flex-shrink: 0;
-      line-height: 1.2;
+      line-height: 1.25;
+      letter-spacing: .3px;
     }
 
     .info { flex: 1; min-width: 0; }
-    .p { font-weight: 700; font-size: 16px; line-height: 1.3; }
-    .m { font-size: 14px; color: #7a6458; margin-top: 2px; }
+    .p {
+      font-weight: 700;
+      font-size: 15px;
+      line-height: 1.3;
+      color: var(--text);
+    }
+    .m {
+      font-size: 13px;
+      color: var(--text2);
+      margin-top: 2px;
+    }
     .f {
-      font-size: 11px;
-      color: #8a6d3b;
+      font-size: 10.5px;
+      color: var(--gold);
       margin-top: 10px;
       text-transform: uppercase;
-      letter-spacing: .5px;
-      font-weight: 600;
+      letter-spacing: .6px;
+      font-weight: 700;
+      opacity: .85;
     }
-    .e { font-size: 14px; margin-top: 5px; line-height: 1.5; color: #3a2e28; }
+    .e {
+      font-size: 13.5px;
+      margin-top: 5px;
+      line-height: 1.55;
+      color: var(--text2);
+    }
 
-    mark { background: #ffe08a; padding: 0 1px; border-radius: 2px; }
+    mark {
+      background: var(--mark);
+      padding: 0 2px;
+      border-radius: 3px;
+      color: inherit;
+    }
 
+    /* ── EMPTY ── */
     .empty {
       text-align: center;
-      color: #7a6458;
-      padding: 60px 20px;
+      color: var(--text2);
+      padding: 70px 20px;
       font-size: 15px;
     }
-    .empty span { display: block; font-size: 36px; margin-bottom: 10px; }
+    .empty span { display: block; font-size: 40px; margin-bottom: 12px; }
+
+    /* ── SEPARADOR DE GRUPO ── */
+    .group-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .9px;
+      color: var(--text3);
+      padding: 6px 4px 4px;
+      margin-top: 4px;
+    }
   </style>
 </head>
 <body>
 
 <header>
-  <h1>🕯️ Terre de Bougies · Equivalencias</h1>
+  <div class="header-top">
+    <h1>🕯️ Terre de Bougies<small>Guía de equivalencias</small></h1>
+    <div id="n"></div>
+  </div>
+
   <div class="search-wrap">
-    <!-- icono lupa -->
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
       <circle cx="11" cy="11" r="7"/><line x1="17" y1="17" x2="22" y2="22"/>
     </svg>
     <input id="q" type="search" inputmode="search" enterkeyhint="search"
-           placeholder="Código, marca, perfume o aroma…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
-    <button id="clear" aria-label="Borrar búsqueda">✕</button>
+           placeholder="Código, perfume, marca o aroma…"
+           autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+    <button id="clear" aria-label="Borrar">✕</button>
   </div>
+
+  <div class="tabs" id="tabs">
+    <button class="tab on" data-mode="marca">Por marca</button>
+    <button class="tab" data-mode="familia">Por familia</button>
+  </div>
+
   <div class="chips" id="chips"></div>
-  <div id="n"></div>
 </header>
 
 <main id="list"></main>
@@ -201,33 +327,74 @@
 <script>
 const D=[{"c":"101","f":"Amaderada / Floral / Especiada","p":"L'Homme","m":"Yves Saint Laurent","e":"Elegante, limpio y empolvado (jengibre, iris y cedro)."},{"c":"102","f":"Amaderada / Ámbar / Especiada","p":"Oud Wood","m":"Tom Ford","e":"Oscuro, resinoso, puro lujo (cardamomo, azafrán y mirra)."},{"c":"103","f":"Floral / Acuática","p":"Acqua di Giò","m":"Giorgio Armani","e":"Fresco, mediterráneo y marino (limón, lavanda y notas oceánicas)."},{"c":"104","f":"Oriental-balsámica / Amaderada","p":"Shalimar","m":"Guerlain","e":"Místico, opulento y clásico (bergamota, iris, cedro y vainilla)."},{"c":"105","f":"Oriental-balsámica / Especiada","p":"Spicebomb","m":"Viktor & Rolf","e":"Explosivo, cálido e invernal (pimienta, canela, tabaco y cedro)."},{"c":"106","f":"Amaderada / Floral / Cuero","p":"Ombré Leather","m":"Tom Ford","e":"Imponente, sofisticado e íntimo (cardamomo, lavanda, cedro y vainilla)."},{"c":"107","f":"Dulce / Gourmand","p":"La Vie Est Belle","m":"Lancôme","e":"Alegre, intensamente dulce y floral."},{"c":"108","f":"Floral","p":"J'adore","m":"Dior","e":"Floral blanco, luminoso, radiante y elegante."},{"c":"109","f":"Aromática / Amaderada","p":"Bleu de Chanel","m":"Chanel","e":"Vibrante, cítrico, azul y magnético (naranja, manzana, anís y cedro)."},{"c":"110","f":"Almizcle / Amaderada","p":"La Nuit de L'Homme","m":"Yves Saint Laurent","e":"Nocturno, seductor y lujoso (ante, azafrán, violeta y cedro). Esencia súper popular."},{"c":"111","f":"Amaderada / Ámbar / Marina","p":"H24 / Tipo Bleu","m":"Hermès / Chanel","e":"Oxigenante, boscoso y crujiente (cedro verde, manzana y acorde marino)."},{"c":"112","f":"Amaderada / Verde","p":"Philosykos / Té Blanco","m":"Diptyque / Bvlgari","e":"Relajante, zen y lácteo (hoja de higuera, té blanco, coco y sándalo)."},{"c":"113","f":"Amaderada / Aromática","p":"Le Male","m":"Jean Paul Gaultier","e":"Clásico de barbería, herbal, limpio y cálido (canela, romero y tonka)."},{"c":"114","f":"Floral / Aromática","p":"Eternity","m":"Calvin Klein","e":"Clásico, limpio, herbal y atemporal."},{"c":"115","f":"Oriental / Floral","p":"Libre","m":"Yves Saint Laurent","e":"Moderno, elegante y sensual (lavanda, azahar y vainilla)."},{"c":"116","f":"Oriental / Gourmand","p":"La Nuit Trésor","m":"Lancôme","e":"Adictivo, dulce y frutal oscuro (lichi, grosella, rosa y praliné)."},{"c":"201","f":"Floral / Gourmand / Amaderada","p":"Libre Intense","m":"Yves Saint Laurent","e":"Opulento, denso y licoroso (grosella, azahar, lavanda y tonka)."},{"c":"202","f":"Floral / Gourmand","p":"Want","m":"DSQUARED²","e":"Dulce, tropical y alegre (piña, azahar y crema de caramelo)."},{"c":"203","f":"Floral / Amaderada / Almizcle","p":"Manifesto","m":"Yves Saint Laurent","e":"Elegante, solar, maduro y cremoso (grosella negra, jazmín y sándalo)."},{"c":"204","f":"Floral / Afrutada","p":"Estilo Kim K / Orquídea","m":"Inspiración de lujo","e":"Femenino, maduro y aterciopelado (ciruela, orquídea y sándalo)."},{"c":"205","f":"Floral / Afrutada / Amaderada","p":"Guidance","m":"Amouage","e":"Exclusivo, dulce y ahumado (pera, azúcar moreno, osmanto y tabaco)."},{"c":"206","f":"Floral / Oriental / Gourmand","p":"Black Opium","m":"Yves Saint Laurent","e":"Adictivo, oscuro y puramente nocturno (café, chocolate y nardos)."},{"c":"207","f":"Oriental / Vainilla","p":"La Nuit Trésor (Var.)","m":"Lancôme","e":"Nocturno, dulce, misterioso y magnético."},{"c":"208","f":"Oriental / Licorosa / Ámbar","p":"Angels' Share","m":"Kilian","e":"Lujoso, festivo y muy cálido (ron, dátiles, canela y benjuí)."},{"c":"209","f":"Chipre / Floral / Almizcle","p":"Idylle","m":"Guerlain","e":"Limpio, romántico y primaveral (frambuesa, rosa, peonía y pachulí)."},{"c":"210","f":"Vainilla / Gourmand / Oriental","p":"Scandal","m":"Jean Paul Gaultier","e":"Seductor, goloso, denso y sensual (miel, cítricos brillantes y pachulí)."},{"c":"211","f":"Vainilla / Láctea / Gourmand","p":"Cry Baby Perfume Milk","m":"Melanie Martinez","e":"Viral, cremoso y nostálgico (piña, arroz con leche y madera de regaliz)."},{"c":"212","f":"Gourmand / Chipre","p":"Bonbon / LVEB Intense","m":"Viktor&Rolf / Lancôme","e":"Hiperdulce, untuoso y cosmético (caramelo, melocotón y manteca de iris)."},{"c":"213","f":"Afrutada / Chipre","p":"Si","m":"Giorgio Armani","e":"Sofisticado, elegante y carnal (néctar de grosella, rosa y pachulí)."},{"c":"214","f":"Empolvada / Floral","p":"Lolita Lempicka","m":"Lolita Lempicka","e":"Mágico, boscoso, atalcado y de cuento (regaliz, anís y heliotropo)."},{"c":"215","f":"Aldehídica / Vainilla / Empolvada","p":"Chanel Nº 5","m":"Chanel","e":"Vintage, jabonoso, limpio y de puro lujo (aldehídos, rosa e iris)."},{"c":"216","f":"Aldehídica / Especiada / Oriental","p":"Poison","m":"Dior","e":"Audaz, dramático y ochentero (ciruela, nardo, clavel y opopónaco)."},{"c":"217","f":"Gourmand / Oriental / Balsámica","p":"Scandal Le Parfum","m":"Jean Paul Gaultier","e":"Intenso, nocturno y ultra dulce (naranja sanguina, praliné y pachulí)."},{"c":"218","f":"Oriental / Amaderada","p":"Alien","m":"Mugler","e":"Misterioso, magnético y floral intenso (jazmín y ámbar profundo)."},{"c":"219","f":"Chipre / Floral","p":"Coco Mademoiselle","m":"Chanel","e":"Atemporal, distinguido y limpio (naranja, mandarina, rosa y pachulí)."},{"c":"220","f":"Almizcle / Empolvada / Floral","p":"Flower by Kenzo","m":"Kenzo","e":"Limpio, mullido y cosmético (violeta, flor de algodón y heliotropo)."},{"c":"221","f":"Afrutada / Floral","p":"Joy","m":"Dior","e":"Alegre, luminoso y sofisticado (naranja, rosa, melocotón y sándalo)."},{"c":"222","f":"Gourmand / Afrutada / Floral","p":"Oud Satin Mood","m":"M. Francis Kurkdjian","e":"Exótico, místico, oscuro y lujoso (oud, rosa, regaliz y vainilla)."},{"c":"223","f":"Almizcle / Oriental / Ámbar","p":"Mitzah / Ambre Sultan","m":"Dior / Serge Lutens","e":"Resinoso, señorial y espiritual (mirra, esencia de jara, cuero e iris)."},{"c":"224","f":"Empolvada / Floral","p":"Insolence","m":"Guerlain","e":"Ultra atalcado, cosmético, dulce y romántico (frambuesa, violeta y rosa)."},{"c":"225","f":"Oriental / Fresca","p":"Mon Guerlain","m":"Guerlain","e":"Relajante, equilibrado y empolvado (lavanda y vainilla)."},{"c":"226","f":"Ámbar / Floral / Afrutada","p":"Yes I Am Delicious","m":"Cacharel","e":"Cremoso, lácteo y goloso (grosella negra, sándalo, capuchino y caramelo)."},{"c":"227","f":"Chipre / Floral","p":"Idôle","m":"Lancôme","e":"Limpio, juvenil, moderno y almizclado (rosa y jazmín)."},{"c":"228","f":"Floral / Afrutada","p":"Paradoxe","m":"Prada","e":"Vanguardista, fresco y limpio (pera, neroli, azahar y benjuí)."},{"c":"229","f":"Floral / Acuosa / Gourmand","p":"Alien Goddess","m":"Mugler","e":"Radiante, tropical y de lujo solar (agua de coco, nardo, jazmín y vainilla)."},{"c":"301","f":"Afrutada / Floral","p":"Idôle Aura","m":"Lancôme","e":"Cristalino, romántico y orballado (pera, camelia, rosa y nenúfar)."},{"c":"302","f":"Gourmand / Ámbar","p":"Tobacco Vanille","m":"Tom Ford","e":"Opulento, denso y meloso (miel, chocolate, tabaco rubio y caramelo)."},{"c":"303","f":"Afrutada / Floral","p":"Mon Paris","m":"Yves Saint Laurent","e":"Elegante, chic y luminoso (pera, granada, jazmín y pachulí)."},{"c":"304","f":"Floral / Acuática","p":"L'Eau d'Issey","m":"Issey Miyake","e":"Minimalista, zen, fresco, limpio y floral."},{"c":"305","f":"Gourmand / Vainilla / Floral","p":"Soleil Blanc","m":"Tom Ford","e":"Paradisíaco, lácteo y de puro lujo (praliné, leche de coco y ámbar gris)."},{"c":"306","f":"Oriental-balsámica / Amaderada","p":"Legend Intense / Aventus","m":"Montblanc / Creed","e":"Fresco, masculino, tropical y leñoso (pera, piña, melón y cedro)."},{"c":"Yummy Pink","f":"Gourmand / Afrutada / Floral","p":"Yara Rosa","m":"Lattafa","e":"Tierno, coqueto y muy dulce (batido cremoso de malvavisco y fresa)."},{"c":"Fruta Prohibida","f":"Oriental / Afrutada / Especiada","p":"Hypnotic Poison","m":"Dior","e":"Denso, \"venenoso\" y magnético (cereza confitada, pachulí y cuero)."},{"c":"Jardín de Lágrimas","f":"Amaderada / Especiada / Ámbar","p":"Black Afgano","m":"Nasomatto","e":"Profundamente místico, ahumado y espiritual (incienso, guayaco y cipriol)."},{"c":"Matices de Negro","f":"Chipre / Floral / Cuero","p":"Gucci Guilty Absolute","m":"Gucci","e":"Nocturno, carnal y misterioso (grosella negra, rosa, rosa negra y sándalo)."},{"c":"Rubí Escarlata","f":"Gourmand / Ámbar","p":"Baccarat Rouge 540","m":"M. Francis Kurkdjian","e":"Lujo flotante, dulce y tridimensional (azafrán, caramelo quemado y musgo)."}];
 
+// Color del borde izquierdo según familia principal
+const familyColor = {
+  'Floral':      '#d4789a',
+  'Oriental':    '#c97a3a',
+  'Amaderada':   '#8a6a3a',
+  'Gourmand':    '#b05090',
+  'Chipre':      '#6a9a6a',
+  'Acuática':    '#4a90b8',
+  'Almizcle':    '#9a8a7a',
+  'Vainilla':    '#c09040',
+  'Afrutada':    '#c06040',
+  'Aldehídica':  '#8070a0',
+  'Aromática':   '#5a8a60',
+  'Empolvada':   '#c0a0b0',
+  'Ámbar':       '#b07830',
+};
+
+function getAccent(familia) {
+  const f = familia.split('/')[0].trim();
+  return familyColor[f] || '#c9943a';
+}
+
 const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-const qEl    = document.getElementById('q');
-const listEl = document.getElementById('list');
-const nEl    = document.getElementById('n');
-const chipsEl= document.getElementById('chips');
-const clearBtn = document.getElementById('clear');
+const qEl     = document.getElementById('q');
+const listEl  = document.getElementById('list');
+const nEl     = document.getElementById('n');
+const chipsEl = document.getElementById('chips');
+const clearBtn= document.getElementById('clear');
+const tabsEl  = document.getElementById('tabs');
 
-let activeBrand = '';
+let activeFilter = '';
+let mode = 'marca'; // 'marca' | 'familia'
 
-// Chips de marca
-const brands = [...new Set(D.flatMap(d => d.m.split(' / ').map(x => x.trim())))].sort((a, b) => a.localeCompare(b));
-chipsEl.innerHTML = '<button class="chip on" data-b="">Todas</button>' +
-  brands.map(b => `<button class="chip" data-b="${b}">${b}</button>`).join('');
+// Construir chips según modo
+function buildChips() {
+  let items;
+  if (mode === 'marca') {
+    items = [...new Set(D.flatMap(d => d.m.split(' / ').map(x => x.trim())))].sort((a, b) => a.localeCompare(b));
+  } else {
+    items = [...new Set(D.flatMap(d => d.f.split('/').map(x => x.trim())))].sort((a, b) => a.localeCompare(b));
+  }
+  activeFilter = '';
+  chipsEl.innerHTML = '<button class="chip on" data-v="">Todas</button>' +
+    items.map(v => `<button class="chip" data-v="${v}">${v}</button>`).join('');
+}
 
 chipsEl.addEventListener('click', e => {
   const btn = e.target.closest('.chip');
   if (!btn) return;
-  activeBrand = btn.dataset.b;
-  [...chipsEl.children].forEach(c => c.classList.toggle('on', c.dataset.b === activeBrand));
+  activeFilter = btn.dataset.v;
+  [...chipsEl.children].forEach(c => c.classList.toggle('on', c.dataset.v === activeFilter));
   render();
 });
 
-// Botón limpiar búsqueda
+tabsEl.addEventListener('click', e => {
+  const btn = e.target.closest('.tab');
+  if (!btn) return;
+  mode = btn.dataset.mode;
+  [...tabsEl.children].forEach(t => t.classList.toggle('on', t.dataset.mode === mode));
+  buildChips();
+  render();
+});
+
 qEl.addEventListener('input', () => {
   clearBtn.classList.toggle('visible', qEl.value.length > 0);
   render();
 });
+
 clearBtn.addEventListener('click', () => {
   qEl.value = '';
   clearBtn.classList.remove('visible');
@@ -235,7 +402,6 @@ clearBtn.addEventListener('click', () => {
   render();
 });
 
-// Resaltado de coincidencias
 function hl(text, words) {
   if (!words.length) return text;
   const nt = norm(text);
@@ -256,27 +422,64 @@ function hl(text, words) {
 
 function render() {
   const words = norm(qEl.value).split(/\s+/).filter(Boolean);
-  const results = D.filter(d =>
-    (!activeBrand || d.m.includes(activeBrand)) &&
-    words.every(x => norm(`${d.c} ${d.p} ${d.m} ${d.f} ${d.e}`).includes(x))
-  );
-  nEl.textContent = `${results.length} de ${D.length} aromas`;
-  listEl.innerHTML = results.length
-    ? results.map(d => `
-        <div class="card">
-          <div class="top">
-            <div class="code">${hl(d.c, words)}</div>
-            <div class="info">
-              <div class="p">${hl(d.p, words)}</div>
-              <div class="m">${hl(d.m, words)}</div>
-            </div>
-          </div>
-          <div class="f">${hl(d.f, words)}</div>
-          <div class="e">${hl(d.e, words)}</div>
-        </div>`).join('')
-    : '<div class="empty"><span>🔍</span>Sin resultados para esa búsqueda</div>';
+
+  const results = D.filter(d => {
+    const matchFilter = !activeFilter || (
+      mode === 'marca'
+        ? d.m.includes(activeFilter)
+        : d.f.split('/').map(x => x.trim()).includes(activeFilter)
+    );
+    const matchSearch = words.every(x => norm(`${d.c} ${d.p} ${d.m} ${d.f} ${d.e}`).includes(x));
+    return matchFilter && matchSearch;
+  });
+
+  nEl.textContent = `${results.length} / ${D.length}`;
+
+  if (!results.length) {
+    listEl.innerHTML = '<div class="empty"><span>🔍</span>Sin resultados</div>';
+    return;
+  }
+
+  // Agrupar por marca o familia según modo activo (solo si no hay búsqueda de texto)
+  if (!words.length && !activeFilter) {
+    // Sin filtro activo: mostrar agrupado por serie (100, 200, 300, especiales)
+    const groups = { '100': [], '200': [], '300': [], 'Colección especial': [] };
+    results.forEach(d => {
+      const n = parseInt(d.c);
+      if (n >= 100 && n < 200) groups['100'].push(d);
+      else if (n >= 200 && n < 300) groups['200'].push(d);
+      else if (n >= 300 && n < 400) groups['300'].push(d);
+      else groups['Colección especial'].push(d);
+    });
+
+    listEl.innerHTML = Object.entries(groups)
+      .filter(([, items]) => items.length)
+      .map(([label, items]) => `
+        <div class="group-label">Serie ${label}</div>
+        ${items.map(d => cardHTML(d, words)).join('')}
+      `).join('');
+  } else {
+    listEl.innerHTML = results.map(d => cardHTML(d, words)).join('');
+  }
 }
 
+function cardHTML(d, words) {
+  const accent = getAccent(d.f);
+  return `
+    <div class="card" style="border-left-color:${accent}">
+      <div class="top">
+        <div class="code">${hl(d.c, words)}</div>
+        <div class="info">
+          <div class="p">${hl(d.p, words)}</div>
+          <div class="m">${hl(d.m, words)}</div>
+        </div>
+      </div>
+      <div class="f">${hl(d.f, words)}</div>
+      <div class="e">${hl(d.e, words)}</div>
+    </div>`;
+}
+
+buildChips();
 render();
 </script>
 </body>
