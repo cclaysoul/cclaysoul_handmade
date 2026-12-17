@@ -7,387 +7,300 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#2a1f1a">
-  <title>🕯️ Terre de Bougies</title>
+  <title>🕯️ Clay Soul</title>
   <style>
     :root {
-      --bg:        #f4ede3;
-      --header:    #2a1f1a;
-      --card:      #ffffff;
-      --card-sel:  #fff8ee;
-      --gold:      #c9943a;
-      --gold-soft: #f0deb0;
-      --text:      #231a14;
-      --text2:     #7a6050;
-      --text3:     #a08060;
-      --shadow:    rgba(60,30,10,.10);
-      --mark:      #ffe170;
-      --chip-off:  #4a3830;
-      --radius:    18px;
-      --basket-bg: #2a1f1a;
+      --bg:       #f4ede3;
+      --header:   #2a1f1a;
+      --card:     #ffffff;
+      --card-sel: #fff8ee;
+      --gold:     #c9943a;
+      --gold-s:   #f0deb0;
+      --text:     #231a14;
+      --text2:    #7a6050;
+      --text3:    #a08060;
+      --shadow:   rgba(60,30,10,.10);
+      --mark:     #ffe170;
+      --chip-off: #4a3830;
+      --r:        16px;
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg:        #1a1210;
-        --header:    #120d0a;
-        --card:      #2a1f1a;
-        --card-sel:  #3a2a10;
-        --gold:      #d4a84b;
-        --gold-soft: #3d2e18;
-        --text:      #f0e6d8;
-        --text2:     #a08878;
-        --text3:     #c9a070;
-        --shadow:    rgba(0,0,0,.35);
-        --mark:      #7a5a10;
-        --chip-off:  #3a2820;
-        --basket-bg: #0d0908;
+        --bg:       #1a1210;
+        --header:   #120d0a;
+        --card:     #2a1f1a;
+        --card-sel: #3a2a10;
+        --gold:     #d4a84b;
+        --gold-s:   #3d2e18;
+        --text:     #f0e6d8;
+        --text2:    #a08878;
+        --text3:    #c9a070;
+        --shadow:   rgba(0,0,0,.35);
+        --mark:     #7a5a10;
+        --chip-off: #3a2820;
       }
     }
-
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Roboto", "Segoe UI", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      overscroll-behavior: none;
-    }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Roboto","Segoe UI",sans-serif; background:var(--bg); color:var(--text); overscroll-behavior:none; }
 
     /* ── HEADER ── */
     header {
-      position: sticky;
-      top: 0;
-      background: var(--header);
-      color: #fff;
-      padding: 16px 16px 12px;
-      padding-top: max(16px, env(safe-area-inset-top));
-      padding-left: max(16px, env(safe-area-inset-left));
-      padding-right: max(16px, env(safe-area-inset-right));
-      z-index: 10;
-      box-shadow: 0 3px 16px rgba(0,0,0,.35);
+      position:sticky; top:0; background:var(--header); color:#fff;
+      padding:14px 16px 0;
+      padding-top:max(14px,env(safe-area-inset-top));
+      padding-left:max(16px,env(safe-area-inset-left));
+      padding-right:max(16px,env(safe-area-inset-right));
+      z-index:10; box-shadow:0 3px 16px rgba(0,0,0,.35);
     }
-    .header-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-    }
-    h1 { font-size: 17px; margin: 0; font-weight: 700; letter-spacing: .3px; line-height: 1.2; }
-    h1 small { display: block; font-size: 11px; font-weight: 400; opacity: .6; letter-spacing: .8px; text-transform: uppercase; margin-top: 2px; }
+    .h-top { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
+    h1 { font-size:17px; margin:0; font-weight:700; line-height:1.2; }
+    h1 small { display:block; font-size:11px; font-weight:400; opacity:.6; letter-spacing:.8px; text-transform:uppercase; margin-top:2px; }
 
-    /* Botón cesta en header */
     #basket-btn {
-      position: relative;
-      background: rgba(255,255,255,.12);
-      border: 0;
-      border-radius: 12px;
-      padding: 7px 12px;
-      color: #fff;
-      font-size: 18px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
+      position:relative; background:rgba(255,255,255,.12); border:0;
+      border-radius:12px; padding:7px 12px; color:#fff; font-size:17px;
+      cursor:pointer; display:flex; align-items:center; gap:6px; flex-shrink:0;
     }
-    #basket-btn span {
-      font-size: 12px;
-      font-weight: 700;
-      background: var(--gold);
-      color: #1a1008;
-      border-radius: 10px;
-      padding: 2px 7px;
-      min-width: 20px;
-      text-align: center;
+    #basket-btn span { font-size:12px; font-weight:700; background:var(--gold); color:#1a1008; border-radius:10px; padding:2px 7px; min-width:20px; text-align:center; }
+
+    /* ── PAGE TABS ── */
+    .page-tabs { display:flex; border-bottom:2px solid rgba(255,255,255,.1); margin-top:4px; }
+    .page-tab {
+      flex:1; background:0; border:0; color:rgba(255,255,255,.55); font-size:13px;
+      font-weight:600; padding:10px 4px; cursor:pointer; border-bottom:2px solid transparent;
+      margin-bottom:-2px; transition:color .15s, border-color .15s;
     }
+    .page-tab.on { color:#fff; border-bottom-color:var(--gold); }
 
-    #n { font-size: 11px; opacity: .6; white-space: nowrap; }
-
-    .search-wrap { position: relative; }
-    .search-wrap svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); opacity: .45; pointer-events: none; }
+    /* ── SEARCH (esencias) ── */
+    .search-wrap { position:relative; padding:10px 0 8px; }
+    .search-wrap svg { position:absolute; left:14px; top:50%; transform:translateY(-50%); opacity:.45; pointer-events:none; }
     input#q {
-      width: 100%; font-size: 16px; padding: 11px 42px 11px 42px;
-      border-radius: 12px; border: 0; outline: none;
-      background: rgba(255,255,255,.12); color: #fff;
-      -webkit-appearance: none; appearance: none;
+      width:100%; font-size:16px; padding:11px 42px 11px 42px;
+      border-radius:12px; border:0; outline:none;
+      background:rgba(255,255,255,.12); color:#fff; -webkit-appearance:none; appearance:none;
     }
-    input#q::placeholder { color: rgba(255,255,255,.45); }
+    input#q::placeholder { color:rgba(255,255,255,.45); }
     #clear {
-      position: absolute; right: 11px; top: 50%; transform: translateY(-50%);
-      background: rgba(255,255,255,.25); border: 0; border-radius: 50%;
-      width: 22px; height: 22px; font-size: 11px; color: #fff;
-      cursor: pointer; display: none; align-items: center; justify-content: center; padding: 0;
+      position:absolute; right:11px; top:50%; transform:translateY(-50%);
+      background:rgba(255,255,255,.25); border:0; border-radius:50%;
+      width:22px; height:22px; font-size:11px; color:#fff;
+      cursor:pointer; display:none; align-items:center; justify-content:center; padding:0;
     }
-    #clear.visible { display: flex; }
+    #clear.visible { display:flex; }
 
-    .tabs { display: flex; gap: 4px; margin-top: 10px; }
-    .tab {
-      flex: 1; background: rgba(255,255,255,.1); color: rgba(255,255,255,.65);
-      border: 0; border-radius: 8px; padding: 7px 4px; font-size: 12px;
-      cursor: pointer; transition: background .15s, color .15s; font-weight: 500;
-    }
-    .tab.on { background: var(--gold); color: #1a1008; font-weight: 700; }
+    /* chips */
+    .chips { display:flex; gap:6px; overflow-x:auto; padding-bottom:8px; -webkit-overflow-scrolling:touch; scrollbar-width:none; }
+    .chips::-webkit-scrollbar { display:none; }
+    .chip { flex:none; background:var(--chip-off); color:rgba(255,255,255,.8); border:0; border-radius:20px; padding:6px 13px; font-size:12px; cursor:pointer; min-height:32px; white-space:nowrap; transition:background .15s,color .15s; }
+    .chip.on { background:var(--gold); color:#1a1008; font-weight:700; }
 
-    .chips {
-      display: flex; gap: 6px; overflow-x: auto; margin-top: 8px; padding-bottom: 2px;
-      -webkit-overflow-scrolling: touch; scrollbar-width: none;
-    }
-    .chips::-webkit-scrollbar { display: none; }
-    .chip {
-      flex: none; background: var(--chip-off); color: rgba(255,255,255,.8);
-      border: 0; border-radius: 20px; padding: 6px 13px; font-size: 12px;
-      cursor: pointer; min-height: 32px; white-space: nowrap; transition: background .15s, color .15s;
-    }
-    .chip.on { background: var(--gold); color: #1a1008; font-weight: 700; }
+    #n { font-size:11px; opacity:.6; padding-bottom:6px; }
 
     /* ── MAIN ── */
+    .page { display:none; }
+    .page.active { display:block; }
     main {
-      padding: 14px 12px;
-      padding-left: max(12px, env(safe-area-inset-left));
-      padding-right: max(12px, env(safe-area-inset-right));
-      padding-bottom: max(100px, calc(env(safe-area-inset-bottom) + 80px));
+      padding:14px 12px;
+      padding-left:max(12px,env(safe-area-inset-left));
+      padding-right:max(12px,env(safe-area-inset-right));
+      padding-bottom:max(100px,calc(env(safe-area-inset-bottom) + 80px));
     }
 
-    /* ── CARD ── */
-    .card {
-      background: var(--card);
-      border-radius: var(--radius);
-      padding: 14px 16px;
-      margin-bottom: 10px;
-      box-shadow: 0 2px 8px var(--shadow);
-      transition: transform .12s, box-shadow .12s, background .15s;
-      border-left: 4px solid var(--gold);
-      position: relative;
+    /* ── CARDS ESENCIAS ── */
+    .card-e {
+      background:var(--card); border-radius:var(--r); padding:14px 16px; margin-bottom:10px;
+      box-shadow:0 2px 8px var(--shadow); transition:transform .12s,background .15s;
+      border-left:4px solid var(--gold);
     }
-    .card.selected {
-      background: var(--card-sel);
-      box-shadow: 0 2px 12px rgba(201,148,58,.25);
+    .card-e.selected { background:var(--card-sel); box-shadow:0 2px 12px rgba(201,148,58,.25); }
+    .card-e:active { transform:scale(.982); }
+    .ce-top { display:flex; align-items:flex-start; gap:12px; }
+    .ce-code { background:var(--gold-s); color:var(--gold); font-weight:800; border-radius:10px; padding:7px 10px; font-size:13px; min-width:52px; text-align:center; flex-shrink:0; line-height:1.25; }
+    .ce-info { flex:1; min-width:0; }
+    .ce-p { font-weight:700; font-size:15px; line-height:1.3; }
+    .ce-m { font-size:13px; color:var(--text2); margin-top:2px; }
+    .ce-f { font-size:10.5px; color:var(--gold); margin-top:10px; text-transform:uppercase; letter-spacing:.6px; font-weight:700; opacity:.85; }
+    .ce-e { font-size:13.5px; margin-top:5px; line-height:1.55; color:var(--text2); }
+    .ce-actions { display:flex; align-items:center; justify-content:flex-end; margin-top:10px; padding-top:8px; border-top:1px solid rgba(0,0,0,.06); }
+    .btn-add-e { background:var(--gold); color:#1a1008; border:0; border-radius:20px; padding:7px 16px; font-size:13px; font-weight:700; cursor:pointer; }
+    .btn-add-e.added { background:#6a9a6a; color:#fff; }
+
+    /* ── CARDS PRODUCTOS ── */
+    .prod-card {
+      background:var(--card); border-radius:var(--r); margin-bottom:14px;
+      box-shadow:0 2px 8px var(--shadow); overflow:hidden;
+      transition:transform .12s;
     }
-    .card:active { transform: scale(.982); }
-
-    .top { display: flex; align-items: flex-start; gap: 12px; }
-
-    .code {
-      background: var(--gold-soft); color: var(--gold); font-weight: 800;
-      border-radius: 10px; padding: 7px 10px; font-size: 13px;
-      min-width: 52px; text-align: center; flex-shrink: 0; line-height: 1.25;
+    .prod-card:active { transform:scale(.99); }
+    .prod-badge {
+      display:inline-block; background:var(--gold); color:#1a1008;
+      font-size:11px; font-weight:800; padding:3px 10px; border-radius:0 0 10px 0;
     }
-    .info { flex: 1; min-width: 0; }
-    .p { font-weight: 700; font-size: 15px; line-height: 1.3; color: var(--text); }
-    .m { font-size: 13px; color: var(--text2); margin-top: 2px; }
-    .f { font-size: 10.5px; color: var(--gold); margin-top: 10px; text-transform: uppercase; letter-spacing: .6px; font-weight: 700; opacity: .85; }
-    .e { font-size: 13.5px; margin-top: 5px; line-height: 1.55; color: var(--text2); }
+    .prod-body { padding:14px 16px; }
+    .prod-name { font-size:16px; font-weight:800; color:var(--text); margin-bottom:2px; }
+    .prod-desc { font-size:13px; color:var(--text2); line-height:1.5; margin-bottom:12px; }
+    .prod-wax { font-size:11px; color:var(--gold); font-weight:700; text-transform:uppercase; letter-spacing:.5px; margin-bottom:12px; }
 
-    /* Controles de cantidad en la card */
-    .card-actions {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-top: 12px;
-      padding-top: 10px;
-      border-top: 1px solid rgba(0,0,0,.06);
+    /* Selector de opciones */
+    .opt-group { margin-bottom:12px; }
+    .opt-label { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.5px; color:var(--text3); margin-bottom:6px; }
+    .opt-row { display:flex; gap:8px; flex-wrap:wrap; }
+    .opt-btn {
+      flex:1; min-width:0; background:var(--bg); border:1.5px solid rgba(0,0,0,.1);
+      border-radius:10px; padding:8px 6px; font-size:12px; font-weight:600;
+      color:var(--text2); cursor:pointer; text-align:center; transition:all .15s;
     }
-    .qty-wrap {
-      display: flex;
-      align-items: center;
-      gap: 10px;
+    .opt-btn.on { background:var(--gold-s); border-color:var(--gold); color:var(--gold); font-weight:700; }
+    .opt-price { font-size:14px; font-weight:800; display:block; margin-top:3px; color:var(--text); }
+
+    /* Esencia selector dentro del producto */
+    .esencia-pick {
+      margin-top:10px; padding:12px; background:var(--bg);
+      border-radius:12px; border:1.5px dashed rgba(201,148,58,.4);
     }
-    .qty-btn {
-      width: 32px; height: 32px; border-radius: 50%; border: 0;
-      background: var(--gold); color: #1a1008; font-size: 18px; font-weight: 700;
-      cursor: pointer; display: flex; align-items: center; justify-content: center;
-      flex-shrink: 0;
+    .esencia-pick-label { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.5px; color:var(--text3); margin-bottom:8px; }
+    .esencia-search-wrap { position:relative; }
+    .esencia-search-wrap svg { position:absolute; left:10px; top:50%; transform:translateY(-50%); opacity:.4; pointer-events:none; }
+    .esencia-input {
+      width:100%; font-size:16px; padding:9px 10px 9px 34px;
+      border-radius:10px; border:1.5px solid rgba(0,0,0,.1); outline:none;
+      background:var(--card); color:var(--text);
     }
-    .qty-btn.minus { background: #e8ddd4; color: var(--text2); }
-    .qty-num { font-size: 16px; font-weight: 700; min-width: 20px; text-align: center; color: var(--text); }
-
-    .add-btn {
-      background: var(--gold); color: #1a1008; border: 0;
-      border-radius: 20px; padding: 7px 16px; font-size: 13px; font-weight: 700;
-      cursor: pointer; transition: opacity .15s;
+    .esencia-results { margin-top:8px; max-height:200px; overflow-y:auto; -webkit-overflow-scrolling:touch; }
+    .esencia-opt {
+      padding:9px 10px; border-radius:10px; cursor:pointer;
+      display:flex; align-items:center; gap:10px; transition:background .1s;
     }
-    .add-btn.added { background: #6a9a6a; color: #fff; }
-
-    mark { background: var(--mark); padding: 0 2px; border-radius: 3px; color: inherit; }
-
-    .empty { text-align: center; color: var(--text2); padding: 70px 20px; font-size: 15px; }
-    .empty span { display: block; font-size: 40px; margin-bottom: 12px; }
-
-    .group-label {
-      font-size: 11px; font-weight: 700; text-transform: uppercase;
-      letter-spacing: .9px; color: var(--text3); padding: 6px 4px 4px; margin-top: 4px;
+    .esencia-opt:active, .esencia-opt:hover { background:var(--gold-s); }
+    .esencia-opt.chosen { background:var(--gold-s); }
+    .eo-code { background:var(--gold); color:#1a1008; font-weight:800; border-radius:6px; padding:3px 7px; font-size:11px; flex-shrink:0; }
+    .eo-info { flex:1; min-width:0; }
+    .eo-name { font-size:13px; font-weight:600; }
+    .eo-brand { font-size:11px; color:var(--text2); }
+    .esencia-chosen-pill {
+      display:flex; align-items:center; gap:8px; background:var(--gold-s);
+      border-radius:10px; padding:8px 12px; margin-top:8px; cursor:pointer;
     }
+    .ecp-text { flex:1; font-size:13px; font-weight:600; color:var(--text); }
+    .ecp-change { font-size:12px; color:var(--gold); font-weight:700; }
 
-    /* ── PANEL CESTA ── */
+    /* Botón añadir producto */
+    .btn-add-prod {
+      width:100%; background:var(--gold); color:#1a1008; border:0;
+      border-radius:12px; padding:13px; font-size:15px; font-weight:800;
+      cursor:pointer; margin-top:14px; display:flex; align-items:center; justify-content:center; gap:8px;
+      transition:opacity .15s;
+    }
+    .btn-add-prod:disabled { opacity:.4; cursor:default; }
+
+    /* grupo label */
+    .group-label { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.9px; color:var(--text3); padding:6px 4px 4px; margin-top:4px; }
+
+    mark { background:var(--mark); padding:0 2px; border-radius:3px; color:inherit; }
+    .empty { text-align:center; color:var(--text2); padding:60px 20px; font-size:15px; }
+    .empty span { display:block; font-size:40px; margin-bottom:12px; }
+
+    /* ── CESTA PANEL ── */
     #basket-panel {
-      position: fixed;
-      bottom: 0; left: 0; right: 0;
-      background: var(--basket-bg);
-      color: #fff;
-      border-radius: 24px 24px 0 0;
-      padding: 0 0 env(safe-area-inset-bottom);
-      z-index: 100;
-      transform: translateY(100%);
-      transition: transform .3s cubic-bezier(.4,0,.2,1);
-      max-height: 85vh;
-      display: flex;
-      flex-direction: column;
-      box-shadow: 0 -4px 30px rgba(0,0,0,.4);
+      position:fixed; bottom:0; left:0; right:0;
+      background:var(--header); color:#fff;
+      border-radius:24px 24px 0 0;
+      padding:0 0 env(safe-area-inset-bottom);
+      z-index:100; transform:translateY(100%);
+      transition:transform .3s cubic-bezier(.4,0,.2,1);
+      max-height:88vh; display:flex; flex-direction:column;
+      box-shadow:0 -4px 30px rgba(0,0,0,.4);
     }
-    #basket-panel.open { transform: translateY(0); }
+    #basket-panel.open { transform:translateY(0); }
+    .b-handle { width:40px; height:4px; background:rgba(255,255,255,.2); border-radius:2px; margin:12px auto 0; flex-shrink:0; }
+    .b-header { display:flex; align-items:center; justify-content:space-between; padding:14px 20px 10px; flex-shrink:0; }
+    .b-title { font-size:17px; font-weight:700; }
+    .b-close { background:rgba(255,255,255,.12); border:0; border-radius:50%; width:30px; height:30px; color:#fff; font-size:15px; cursor:pointer; display:flex; align-items:center; justify-content:center; }
+    #basket-list { overflow-y:auto; flex:1; padding:0 16px; -webkit-overflow-scrolling:touch; }
 
-    .basket-handle {
-      width: 40px; height: 4px; background: rgba(255,255,255,.2);
-      border-radius: 2px; margin: 12px auto 0;
-      flex-shrink: 0;
-    }
+    .b-item { padding:12px 0; border-bottom:1px solid rgba(255,255,255,.08); }
+    .b-item:last-child { border-bottom:0; }
+    .b-item-top { display:flex; align-items:flex-start; gap:10px; }
+    .b-num { background:var(--gold); color:#1a1008; font-weight:800; border-radius:8px; padding:4px 8px; font-size:12px; flex-shrink:0; }
+    .b-iname { font-size:14px; font-weight:700; flex:1; }
+    .b-remove { background:rgba(255,80,80,.2); border:0; border-radius:50%; width:26px; height:26px; color:#ff6060; font-size:12px; cursor:pointer; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .b-detail { font-size:12px; opacity:.6; margin-top:3px; line-height:1.5; }
+    .b-esencia { font-size:12px; color:var(--gold); margin-top:2px; }
+    .b-price { font-size:14px; font-weight:800; color:var(--gold); margin-top:4px; }
+    .b-qty-row { display:flex; align-items:center; gap:10px; margin-top:8px; }
+    .bq-btn { width:28px; height:28px; border-radius:50%; border:0; background:rgba(255,255,255,.12); color:#fff; font-size:16px; font-weight:700; cursor:pointer; display:flex; align-items:center; justify-content:center; }
+    .bq-num { font-size:15px; font-weight:700; min-width:20px; text-align:center; }
 
-    .basket-header {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 14px 20px 10px;
-      flex-shrink: 0;
-    }
-    .basket-title { font-size: 17px; font-weight: 700; }
-    .basket-close {
-      background: rgba(255,255,255,.12); border: 0; border-radius: 50%;
-      width: 30px; height: 30px; color: #fff; font-size: 15px;
-      cursor: pointer; display: flex; align-items: center; justify-content: center;
-    }
+    .b-footer { padding:12px 16px 16px; flex-shrink:0; border-top:1px solid rgba(255,255,255,.08); }
+    .b-total-row { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
+    .b-total-label { font-size:14px; opacity:.7; }
+    .b-total-price { font-size:20px; font-weight:800; color:var(--gold); }
+    .b-actions { display:flex; gap:8px; }
+    .btn-share { flex:1; background:var(--gold); color:#1a1008; border:0; border-radius:14px; padding:13px; font-size:14px; font-weight:700; cursor:pointer; }
+    .btn-copy { background:rgba(255,255,255,.12); color:#fff; border:0; border-radius:14px; padding:13px 16px; font-size:14px; cursor:pointer; }
+    .btn-clear { background:rgba(255,80,80,.15); color:#ff8080; border:0; border-radius:14px; padding:13px 14px; font-size:14px; cursor:pointer; }
+    .b-empty { text-align:center; padding:40px 20px; opacity:.4; }
+    .b-empty span { display:block; font-size:36px; margin-bottom:8px; }
 
-    #basket-list {
-      overflow-y: auto;
-      flex: 1;
-      padding: 0 16px;
-      -webkit-overflow-scrolling: touch;
-    }
+    #overlay { position:fixed; inset:0; background:rgba(0,0,0,.5); z-index:90; opacity:0; pointer-events:none; transition:opacity .3s; }
+    #overlay.show { opacity:1; pointer-events:all; }
 
-    .basket-item {
-      display: flex; align-items: center; gap: 12px;
-      padding: 12px 0;
-      border-bottom: 1px solid rgba(255,255,255,.08);
-    }
-    .basket-item:last-child { border-bottom: 0; }
-
-    .b-code {
-      background: var(--gold); color: #1a1008; font-weight: 800;
-      border-radius: 8px; padding: 5px 8px; font-size: 12px;
-      min-width: 46px; text-align: center; flex-shrink: 0;
-    }
-    .b-info { flex: 1; min-width: 0; }
-    .b-name { font-size: 14px; font-weight: 600; }
-    .b-brand { font-size: 12px; opacity: .55; margin-top: 1px; }
-    .b-desc { font-size: 12px; opacity: .45; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-    .b-qty-wrap { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-    .b-qty-btn {
-      width: 28px; height: 28px; border-radius: 50%; border: 0;
-      background: rgba(255,255,255,.12); color: #fff; font-size: 16px; font-weight: 700;
-      cursor: pointer; display: flex; align-items: center; justify-content: center;
-    }
-    .b-qty { font-size: 15px; font-weight: 700; min-width: 18px; text-align: center; }
-
-    .b-remove {
-      background: rgba(255,80,80,.2); border: 0; border-radius: 50%;
-      width: 28px; height: 28px; color: #ff6060; font-size: 14px;
-      cursor: pointer; display: flex; align-items: center; justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .basket-footer {
-      padding: 12px 16px 16px;
-      flex-shrink: 0;
-      border-top: 1px solid rgba(255,255,255,.08);
-    }
-    .basket-total {
-      font-size: 13px; opacity: .6; margin-bottom: 10px; text-align: center;
-    }
-    .basket-actions { display: flex; gap: 8px; }
-
-    .btn-share {
-      flex: 1; background: var(--gold); color: #1a1008; border: 0;
-      border-radius: 14px; padding: 13px; font-size: 14px; font-weight: 700;
-      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;
-    }
-    .btn-copy {
-      background: rgba(255,255,255,.12); color: #fff; border: 0;
-      border-radius: 14px; padding: 13px 16px; font-size: 14px;
-      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;
-    }
-    .btn-clear-basket {
-      background: rgba(255,80,80,.15); color: #ff8080; border: 0;
-      border-radius: 14px; padding: 13px 14px; font-size: 14px;
-      cursor: pointer;
-    }
-
-    .basket-empty-msg {
-      text-align: center; padding: 40px 20px; opacity: .4; font-size: 15px;
-    }
-    .basket-empty-msg span { display: block; font-size: 36px; margin-bottom: 8px; }
-
-    /* Toast */
-    #toast {
-      position: fixed; bottom: 90px; left: 50%; transform: translateX(-50%) translateY(20px);
-      background: #3a2a10; color: #f0deb0; padding: 10px 20px;
-      border-radius: 20px; font-size: 13px; font-weight: 600;
-      opacity: 0; transition: opacity .25s, transform .25s;
-      pointer-events: none; z-index: 200; white-space: nowrap;
-      box-shadow: 0 4px 16px rgba(0,0,0,.3);
-    }
-    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-    /* Overlay */
-    #overlay {
-      position: fixed; inset: 0; background: rgba(0,0,0,.5);
-      z-index: 90; opacity: 0; pointer-events: none; transition: opacity .3s;
-    }
-    #overlay.show { opacity: 1; pointer-events: all; }
+    #toast { position:fixed; bottom:90px; left:50%; transform:translateX(-50%) translateY(20px); background:#3a2a10; color:#f0deb0; padding:10px 20px; border-radius:20px; font-size:13px; font-weight:600; opacity:0; transition:opacity .25s,transform .25s; pointer-events:none; z-index:200; white-space:nowrap; box-shadow:0 4px 16px rgba(0,0,0,.3); }
+    #toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
   </style>
 </head>
 <body>
 
 <header>
-  <div class="header-top">
-    <h1>🕯️ Terre de Bougies<small>Guía de equivalencias</small></h1>
-    <div style="display:flex;align-items:center;gap:8px">
-      <div id="n"></div>
-      <button id="basket-btn" onclick="toggleBasket()">🛒 <span id="basket-count">0</span></button>
-    </div>
+  <div class="h-top">
+    <h1>🕯️ Clay Soul<small>Velas · Recipientes · Esencias</small></h1>
+    <button id="basket-btn" onclick="toggleBasket()">🛒 <span id="basket-count">0</span></button>
   </div>
-  <div class="search-wrap">
-    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-      <circle cx="11" cy="11" r="7"/><line x1="17" y1="17" x2="22" y2="22"/>
-    </svg>
-    <input id="q" type="search" inputmode="search" enterkeyhint="search"
-           placeholder="Código, perfume, marca o aroma…"
-           autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
-    <button id="clear" aria-label="Borrar">✕</button>
+  <div class="page-tabs" id="page-tabs">
+    <button class="page-tab on" data-p="catalogo">Catálogo</button>
+    <button class="page-tab" data-p="esencias">Esencias</button>
   </div>
-  <div class="tabs" id="tabs">
-    <button class="tab on" data-mode="marca">Por marca</button>
-    <button class="tab" data-mode="familia">Por familia</button>
-  </div>
-  <div class="chips" id="chips"></div>
 </header>
 
-<main id="list"></main>
+<!-- ══ PÁGINA CATÁLOGO ══ -->
+<div class="page active" id="page-catalogo">
+  <main id="cat-list"></main>
+</div>
 
-<!-- Overlay -->
+<!-- ══ PÁGINA ESENCIAS ══ -->
+<div class="page" id="page-esencias">
+  <header style="position:static;box-shadow:none;padding-top:0;">
+    <div class="search-wrap">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="17" y1="17" x2="22" y2="22"/></svg>
+      <input id="q" type="search" inputmode="search" enterkeyhint="search" placeholder="Código, perfume, marca o aroma…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+      <button id="clear" aria-label="Borrar">✕</button>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div id="n"></div>
+  </header>
+  <main id="ese-list"></main>
+</div>
+
 <div id="overlay" onclick="closeBasket()"></div>
 
-<!-- Panel cesta -->
+<!-- ══ CESTA ══ -->
 <div id="basket-panel">
-  <div class="basket-handle"></div>
-  <div class="basket-header">
-    <div class="basket-title">🛒 Mi selección</div>
-    <button class="basket-close" onclick="closeBasket()">✕</button>
+  <div class="b-handle"></div>
+  <div class="b-header">
+    <div class="b-title">🛒 Mi pedido</div>
+    <button class="b-close" onclick="closeBasket()">✕</button>
   </div>
   <div id="basket-list"></div>
-  <div class="basket-footer">
-    <div class="basket-total" id="basket-total"></div>
-    <div class="basket-actions">
+  <div class="b-footer">
+    <div class="b-total-row">
+      <span class="b-total-label" id="b-items-label"></span>
+      <span class="b-total-price" id="b-total"></span>
+    </div>
+    <div class="b-actions">
       <button class="btn-share" onclick="shareBasket()">📤 Compartir</button>
       <button class="btn-copy" onclick="copyBasket()">📋 Copiar</button>
-      <button class="btn-clear-basket" onclick="clearBasket()" title="Vaciar cesta">🗑️</button>
+      <button class="btn-clear" onclick="clearBasket()">🗑️</button>
     </div>
   </div>
 </div>
@@ -395,287 +308,360 @@
 <div id="toast"></div>
 
 <script>
-const D=[{"c":"101","f":"Amaderada / Floral / Especiada","p":"L'Homme","m":"Yves Saint Laurent","e":"Elegante, limpio y empolvado (jengibre, iris y cedro)."},{"c":"102","f":"Amaderada / Ámbar / Especiada","p":"Oud Wood","m":"Tom Ford","e":"Oscuro, resinoso, puro lujo (cardamomo, azafrán y mirra)."},{"c":"103","f":"Floral / Acuática","p":"Acqua di Giò","m":"Giorgio Armani","e":"Fresco, mediterráneo y marino (limón, lavanda y notas oceánicas)."},{"c":"104","f":"Oriental-balsámica / Amaderada","p":"Shalimar","m":"Guerlain","e":"Místico, opulento y clásico (bergamota, iris, cedro y vainilla)."},{"c":"105","f":"Oriental-balsámica / Especiada","p":"Spicebomb","m":"Viktor & Rolf","e":"Explosivo, cálido e invernal (pimienta, canela, tabaco y cedro)."},{"c":"106","f":"Amaderada / Floral / Cuero","p":"Ombré Leather","m":"Tom Ford","e":"Imponente, sofisticado e íntimo (cardamomo, lavanda, cedro y vainilla)."},{"c":"107","f":"Dulce / Gourmand","p":"La Vie Est Belle","m":"Lancôme","e":"Alegre, intensamente dulce y floral."},{"c":"108","f":"Floral","p":"J'adore","m":"Dior","e":"Floral blanco, luminoso, radiante y elegante."},{"c":"109","f":"Aromática / Amaderada","p":"Bleu de Chanel","m":"Chanel","e":"Vibrante, cítrico, azul y magnético (naranja, manzana, anís y cedro)."},{"c":"110","f":"Almizcle / Amaderada","p":"La Nuit de L'Homme","m":"Yves Saint Laurent","e":"Nocturno, seductor y lujoso (ante, azafrán, violeta y cedro). Esencia súper popular."},{"c":"111","f":"Amaderada / Ámbar / Marina","p":"H24 / Tipo Bleu","m":"Hermès / Chanel","e":"Oxigenante, boscoso y crujiente (cedro verde, manzana y acorde marino)."},{"c":"112","f":"Amaderada / Verde","p":"Philosykos / Té Blanco","m":"Diptyque / Bvlgari","e":"Relajante, zen y lácteo (hoja de higuera, té blanco, coco y sándalo)."},{"c":"113","f":"Amaderada / Aromática","p":"Le Male","m":"Jean Paul Gaultier","e":"Clásico de barbería, herbal, limpio y cálido (canela, romero y tonka)."},{"c":"114","f":"Floral / Aromática","p":"Eternity","m":"Calvin Klein","e":"Clásico, limpio, herbal y atemporal."},{"c":"115","f":"Oriental / Floral","p":"Libre","m":"Yves Saint Laurent","e":"Moderno, elegante y sensual (lavanda, azahar y vainilla)."},{"c":"116","f":"Oriental / Gourmand","p":"La Nuit Trésor","m":"Lancôme","e":"Adictivo, dulce y frutal oscuro (lichi, grosella, rosa y praliné)."},{"c":"201","f":"Floral / Gourmand / Amaderada","p":"Libre Intense","m":"Yves Saint Laurent","e":"Opulento, denso y licoroso (grosella, azahar, lavanda y tonka)."},{"c":"202","f":"Floral / Gourmand","p":"Want","m":"DSQUARED²","e":"Dulce, tropical y alegre (piña, azahar y crema de caramelo)."},{"c":"203","f":"Floral / Amaderada / Almizcle","p":"Manifesto","m":"Yves Saint Laurent","e":"Elegante, solar, maduro y cremoso (grosella negra, jazmín y sándalo)."},{"c":"204","f":"Floral / Afrutada","p":"Estilo Kim K / Orquídea","m":"Inspiración de lujo","e":"Femenino, maduro y aterciopelado (ciruela, orquídea y sándalo)."},{"c":"205","f":"Floral / Afrutada / Amaderada","p":"Guidance","m":"Amouage","e":"Exclusivo, dulce y ahumado (pera, azúcar moreno, osmanto y tabaco)."},{"c":"206","f":"Floral / Oriental / Gourmand","p":"Black Opium","m":"Yves Saint Laurent","e":"Adictivo, oscuro y puramente nocturno (café, chocolate y nardos)."},{"c":"207","f":"Oriental / Vainilla","p":"La Nuit Trésor (Var.)","m":"Lancôme","e":"Nocturno, dulce, misterioso y magnético."},{"c":"208","f":"Oriental / Licorosa / Ámbar","p":"Angels' Share","m":"Kilian","e":"Lujoso, festivo y muy cálido (ron, dátiles, canela y benjuí)."},{"c":"209","f":"Chipre / Floral / Almizcle","p":"Idylle","m":"Guerlain","e":"Limpio, romántico y primaveral (frambuesa, rosa, peonía y pachulí)."},{"c":"210","f":"Vainilla / Gourmand / Oriental","p":"Scandal","m":"Jean Paul Gaultier","e":"Seductor, goloso, denso y sensual (miel, cítricos brillantes y pachulí)."},{"c":"211","f":"Vainilla / Láctea / Gourmand","p":"Cry Baby Perfume Milk","m":"Melanie Martinez","e":"Viral, cremoso y nostálgico (piña, arroz con leche y madera de regaliz)."},{"c":"212","f":"Gourmand / Chipre","p":"Bonbon / LVEB Intense","m":"Viktor&Rolf / Lancôme","e":"Hiperdulce, untuoso y cosmético (caramelo, melocotón y manteca de iris)."},{"c":"213","f":"Afrutada / Chipre","p":"Si","m":"Giorgio Armani","e":"Sofisticado, elegante y carnal (néctar de grosella, rosa y pachulí)."},{"c":"214","f":"Empolvada / Floral","p":"Lolita Lempicka","m":"Lolita Lempicka","e":"Mágico, boscoso, atalcado y de cuento (regaliz, anís y heliotropo)."},{"c":"215","f":"Aldehídica / Vainilla / Empolvada","p":"Chanel Nº 5","m":"Chanel","e":"Vintage, jabonoso, limpio y de puro lujo (aldehídos, rosa e iris)."},{"c":"216","f":"Aldehídica / Especiada / Oriental","p":"Poison","m":"Dior","e":"Audaz, dramático y ochentero (ciruela, nardo, clavel y opopónaco)."},{"c":"217","f":"Gourmand / Oriental / Balsámica","p":"Scandal Le Parfum","m":"Jean Paul Gaultier","e":"Intenso, nocturno y ultra dulce (naranja sanguina, praliné y pachulí)."},{"c":"218","f":"Oriental / Amaderada","p":"Alien","m":"Mugler","e":"Misterioso, magnético y floral intenso (jazmín y ámbar profundo)."},{"c":"219","f":"Chipre / Floral","p":"Coco Mademoiselle","m":"Chanel","e":"Atemporal, distinguido y limpio (naranja, mandarina, rosa y pachulí)."},{"c":"220","f":"Almizcle / Empolvada / Floral","p":"Flower by Kenzo","m":"Kenzo","e":"Limpio, mullido y cosmético (violeta, flor de algodón y heliotropo)."},{"c":"221","f":"Afrutada / Floral","p":"Joy","m":"Dior","e":"Alegre, luminoso y sofisticado (naranja, rosa, melocotón y sándalo)."},{"c":"222","f":"Gourmand / Afrutada / Floral","p":"Oud Satin Mood","m":"M. Francis Kurkdjian","e":"Exótico, místico, oscuro y lujoso (oud, rosa, regaliz y vainilla)."},{"c":"223","f":"Almizcle / Oriental / Ámbar","p":"Mitzah / Ambre Sultan","m":"Dior / Serge Lutens","e":"Resinoso, señorial y espiritual (mirra, esencia de jara, cuero e iris)."},{"c":"224","f":"Empolvada / Floral","p":"Insolence","m":"Guerlain","e":"Ultra atalcado, cosmético, dulce y romántico (frambuesa, violeta y rosa)."},{"c":"225","f":"Oriental / Fresca","p":"Mon Guerlain","m":"Guerlain","e":"Relajante, equilibrado y empolvado (lavanda y vainilla)."},{"c":"226","f":"Ámbar / Floral / Afrutada","p":"Yes I Am Delicious","m":"Cacharel","e":"Cremoso, lácteo y goloso (grosella negra, sándalo, capuchino y caramelo)."},{"c":"227","f":"Chipre / Floral","p":"Idôle","m":"Lancôme","e":"Limpio, juvenil, moderno y almizclado (rosa y jazmín)."},{"c":"228","f":"Floral / Afrutada","p":"Paradoxe","m":"Prada","e":"Vanguardista, fresco y limpio (pera, neroli, azahar y benjuí)."},{"c":"229","f":"Floral / Acuosa / Gourmand","p":"Alien Goddess","m":"Mugler","e":"Radiante, tropical y de lujo solar (agua de coco, nardo, jazmín y vainilla)."},{"c":"301","f":"Afrutada / Floral","p":"Idôle Aura","m":"Lancôme","e":"Cristalino, romántico y orballado (pera, camelia, rosa y nenúfar)."},{"c":"302","f":"Gourmand / Ámbar","p":"Tobacco Vanille","m":"Tom Ford","e":"Opulento, denso y meloso (miel, chocolate, tabaco rubio y caramelo)."},{"c":"303","f":"Afrutada / Floral","p":"Mon Paris","m":"Yves Saint Laurent","e":"Elegante, chic y luminoso (pera, granada, jazmín y pachulí)."},{"c":"304","f":"Floral / Acuática","p":"L'Eau d'Issey","m":"Issey Miyake","e":"Minimalista, zen, fresco, limpio y floral."},{"c":"305","f":"Gourmand / Vainilla / Floral","p":"Soleil Blanc","m":"Tom Ford","e":"Paradisíaco, lácteo y de puro lujo (praliné, leche de coco y ámbar gris)."},{"c":"306","f":"Oriental-balsámica / Amaderada","p":"Legend Intense / Aventus","m":"Montblanc / Creed","e":"Fresco, masculino, tropical y leñoso (pera, piña, melón y cedro)."},{"c":"Yummy Pink","f":"Gourmand / Afrutada / Floral","p":"Yara Rosa","m":"Lattafa","e":"Tierno, coqueto y muy dulce (batido cremoso de malvavisco y fresa)."},{"c":"Fruta Prohibida","f":"Oriental / Afrutada / Especiada","p":"Hypnotic Poison","m":"Dior","e":"Denso, \"venenoso\" y magnético (cereza confitada, pachulí y cuero)."},{"c":"Jardín de Lágrimas","f":"Amaderada / Especiada / Ámbar","p":"Black Afgano","m":"Nasomatto","e":"Profundamente místico, ahumado y espiritual (incienso, guayaco y cipriol)."},{"c":"Matices de Negro","f":"Chipre / Floral / Cuero","p":"Gucci Guilty Absolute","m":"Gucci","e":"Nocturno, carnal y misterioso (grosella negra, rosa, rosa negra y sándalo)."},{"c":"Rubí Escarlata","f":"Gourmand / Ámbar","p":"Baccarat Rouge 540","m":"M. Francis Kurkdjian","e":"Lujo flotante, dulce y tridimensional (azafrán, caramelo quemado y musgo)."}];
+// ══ DATOS PRODUCTOS ══
+const PRODUCTS = [
+  { id:1,  tipo:'modelo',   num:'Modelo 1',  nombre:'Cuenco marmolado',          cera:'126g de cera', desc:'Cuenco amplio de borde orgánico, con vetas amarillas sobre fondo crema.', precios:{mica_sin:15,mica_con:25,mano_sin:19,mano_con:29} },
+  { id:2,  tipo:'modelo',   num:'Modelo 2',  nombre:'Vaso redondo con tapa',      cera:'35g de cera',  desc:'Vaso redondo con tapa, en tonos beige marmolados.',                        precios:{mica_sin:9, mica_con:17,mano_sin:12,mano_con:20} },
+  { id:3,  tipo:'modelo',   num:'Modelo 3',  nombre:'Vaso estriado rosa',         cera:'27g de cera',  desc:'Vaso estriado en rosa empolvado, con relieve suave.',                      precios:{mica_sin:8, mica_con:16,mano_sin:11,mano_con:19} },
+  { id:4,  tipo:'modelo',   num:'Modelo 4',  nombre:'Cajitas cuadradas con tapa', cera:'49g de cera',  desc:'Cajita cuadrada con tapa en gris piedra. Con vela perfuma; sin vela, queda como joyero.', precios:{mica_sin:10,mica_con:18,mano_sin:13,mano_con:21} },
+  { id:5,  tipo:'modelo',   num:'Modelo 5',  nombre:'Cuenco blanco',              cera:'48g de cera',  desc:'Cuenco blanco pequeño, de líneas suaves y superficie mate.',               precios:{mica_sin:10,mica_con:18,mano_sin:13,mano_con:21} },
+  { id:6,  tipo:'modelo',   num:'Modelo 6',  nombre:'Vaso blanco con tapa',       cera:'131g de cera', desc:'Vaso blanco con tapa y asa, de tamaño generoso.',                          precios:{mica_sin:16,mica_con:26,mano_sin:20,mano_con:30} },
+  { id:7,  tipo:'modelo',   num:'Modelo 7',  nombre:'Vaso estriado verde y dorado',cera:'135g de cera',desc:'Vaso estriado en verde, con detalles dorados.',                            precios:{mica_sin:17,mica_con:27,mano_sin:21,mano_con:31} },
+  { id:8,  tipo:'conjunto', num:'Conjunto 8',nombre:'Vaso con tapa y cuenco estriado',cera:'27g de cera',desc:'Bandeja ovalada + Vaso con tapa + Cuenco estriado pequeño. Vela en el cuenco estriado.', precios:{mica_sin:28,mica_con:33,mano_sin:34,mano_con:39} },
+  { id:9,  tipo:'conjunto', num:'Conjunto 9',nombre:'Cuenco y cajita con tapa',   cera:'49g de cera',  desc:'Bandeja ovalada + Cuenco + Cajita cuadrada con tapa. Vela en la cajita.',  precios:{mica_sin:30,mica_con:37,mano_sin:36,mano_con:43} },
+  { id:10, tipo:'conjunto', num:'Conjunto 10',nombre:'Vaso estriado y cajita con tapa',cera:'49g de cera',desc:'Bandeja ovalada + Vaso estriado + Cajita cuadrada con tapa. Ejemplo en pintado a mano azul con dorado. Vela en la cajita.', precios:{mica_sin:32,mica_con:39,mano_sin:38,mano_con:45} },
+];
 
-const familyColor = {
-  'Floral':'#d4789a','Oriental':'#c97a3a','Amaderada':'#8a6a3a','Gourmand':'#b05090',
-  'Chipre':'#6a9a6a','Acuática':'#4a90b8','Almizcle':'#9a8a7a','Vainilla':'#c09040',
-  'Afrutada':'#c06040','Aldehídica':'#8070a0','Aromática':'#5a8a60','Empolvada':'#c0a0b0','Ámbar':'#b07830'
-};
-const getAccent = f => familyColor[f.split('/')[0].trim()] || '#c9943a';
-const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+// ══ DATOS ESENCIAS ══
+const ESENCIAS = [{"c":"101","f":"Amaderada / Floral / Especiada","p":"L'Homme","m":"Yves Saint Laurent","e":"Elegante, limpio y empolvado (jengibre, iris y cedro)."},{"c":"102","f":"Amaderada / Ámbar / Especiada","p":"Oud Wood","m":"Tom Ford","e":"Oscuro, resinoso, puro lujo (cardamomo, azafrán y mirra)."},{"c":"103","f":"Floral / Acuática","p":"Acqua di Giò","m":"Giorgio Armani","e":"Fresco, mediterráneo y marino (limón, lavanda y notas oceánicas)."},{"c":"104","f":"Oriental-balsámica / Amaderada","p":"Shalimar","m":"Guerlain","e":"Místico, opulento y clásico (bergamota, iris, cedro y vainilla)."},{"c":"105","f":"Oriental-balsámica / Especiada","p":"Spicebomb","m":"Viktor & Rolf","e":"Explosivo, cálido e invernal (pimienta, canela, tabaco y cedro)."},{"c":"106","f":"Amaderada / Floral / Cuero","p":"Ombré Leather","m":"Tom Ford","e":"Imponente, sofisticado e íntimo (cardamomo, lavanda, cedro y vainilla)."},{"c":"107","f":"Dulce / Gourmand","p":"La Vie Est Belle","m":"Lancôme","e":"Alegre, intensamente dulce y floral."},{"c":"108","f":"Floral","p":"J'adore","m":"Dior","e":"Floral blanco, luminoso, radiante y elegante."},{"c":"109","f":"Aromática / Amaderada","p":"Bleu de Chanel","m":"Chanel","e":"Vibrante, cítrico, azul y magnético (naranja, manzana, anís y cedro)."},{"c":"110","f":"Almizcle / Amaderada","p":"La Nuit de L'Homme","m":"Yves Saint Laurent","e":"Nocturno, seductor y lujoso (ante, azafrán, violeta y cedro)."},{"c":"111","f":"Amaderada / Ámbar / Marina","p":"H24 / Tipo Bleu","m":"Hermès / Chanel","e":"Oxigenante, boscoso y crujiente (cedro verde, manzana y acorde marino)."},{"c":"112","f":"Amaderada / Verde","p":"Philosykos / Té Blanco","m":"Diptyque / Bvlgari","e":"Relajante, zen y lácteo (hoja de higuera, té blanco, coco y sándalo)."},{"c":"113","f":"Amaderada / Aromática","p":"Le Male","m":"Jean Paul Gaultier","e":"Clásico de barbería, herbal, limpio y cálido (canela, romero y tonka)."},{"c":"114","f":"Floral / Aromática","p":"Eternity","m":"Calvin Klein","e":"Clásico, limpio, herbal y atemporal."},{"c":"115","f":"Oriental / Floral","p":"Libre","m":"Yves Saint Laurent","e":"Moderno, elegante y sensual (lavanda, azahar y vainilla)."},{"c":"116","f":"Oriental / Gourmand","p":"La Nuit Trésor","m":"Lancôme","e":"Adictivo, dulce y frutal oscuro (lichi, grosella, rosa y praliné)."},{"c":"201","f":"Floral / Gourmand / Amaderada","p":"Libre Intense","m":"Yves Saint Laurent","e":"Opulento, denso y licoroso (grosella, azahar, lavanda y tonka)."},{"c":"202","f":"Floral / Gourmand","p":"Want","m":"DSQUARED²","e":"Dulce, tropical y alegre (piña, azahar y crema de caramelo)."},{"c":"203","f":"Floral / Amaderada / Almizcle","p":"Manifesto","m":"Yves Saint Laurent","e":"Elegante, solar, maduro y cremoso (grosella negra, jazmín y sándalo)."},{"c":"204","f":"Floral / Afrutada","p":"Estilo Kim K / Orquídea","m":"Inspiración de lujo","e":"Femenino, maduro y aterciopelado (ciruela, orquídea y sándalo)."},{"c":"205","f":"Floral / Afrutada / Amaderada","p":"Guidance","m":"Amouage","e":"Exclusivo, dulce y ahumado (pera, azúcar moreno, osmanto y tabaco)."},{"c":"206","f":"Floral / Oriental / Gourmand","p":"Black Opium","m":"Yves Saint Laurent","e":"Adictivo, oscuro y puramente nocturno (café, chocolate y nardos)."},{"c":"207","f":"Oriental / Vainilla","p":"La Nuit Trésor (Var.)","m":"Lancôme","e":"Nocturno, dulce, misterioso y magnético."},{"c":"208","f":"Oriental / Licorosa / Ámbar","p":"Angels' Share","m":"Kilian","e":"Lujoso, festivo y muy cálido (ron, dátiles, canela y benjuí)."},{"c":"209","f":"Chipre / Floral / Almizcle","p":"Idylle","m":"Guerlain","e":"Limpio, romántico y primaveral (frambuesa, rosa, peonía y pachulí)."},{"c":"210","f":"Vainilla / Gourmand / Oriental","p":"Scandal","m":"Jean Paul Gaultier","e":"Seductor, goloso, denso y sensual (miel, cítricos brillantes y pachulí)."},{"c":"211","f":"Vainilla / Láctea / Gourmand","p":"Cry Baby Perfume Milk","m":"Melanie Martinez","e":"Viral, cremoso y nostálgico (piña, arroz con leche y madera de regaliz)."},{"c":"212","f":"Gourmand / Chipre","p":"Bonbon / LVEB Intense","m":"Viktor&Rolf / Lancôme","e":"Hiperdulce, untuoso y cosmético (caramelo, melocotón y manteca de iris)."},{"c":"213","f":"Afrutada / Chipre","p":"Si","m":"Giorgio Armani","e":"Sofisticado, elegante y carnal (néctar de grosella, rosa y pachulí)."},{"c":"214","f":"Empolvada / Floral","p":"Lolita Lempicka","m":"Lolita Lempicka","e":"Mágico, boscoso, atalcado y de cuento (regaliz, anís y heliotropo)."},{"c":"215","f":"Aldehídica / Vainilla / Empolvada","p":"Chanel Nº 5","m":"Chanel","e":"Vintage, jabonoso, limpio y de puro lujo (aldehídos, rosa e iris)."},{"c":"216","f":"Aldehídica / Especiada / Oriental","p":"Poison","m":"Dior","e":"Audaz, dramático y ochentero (ciruela, nardo, clavel y opopónaco)."},{"c":"217","f":"Gourmand / Oriental / Balsámica","p":"Scandal Le Parfum","m":"Jean Paul Gaultier","e":"Intenso, nocturno y ultra dulce (naranja sanguina, praliné y pachulí)."},{"c":"218","f":"Oriental / Amaderada","p":"Alien","m":"Mugler","e":"Misterioso, magnético y floral intenso (jazmín y ámbar profundo)."},{"c":"219","f":"Chipre / Floral","p":"Coco Mademoiselle","m":"Chanel","e":"Atemporal, distinguido y limpio (naranja, mandarina, rosa y pachulí)."},{"c":"220","f":"Almizcle / Empolvada / Floral","p":"Flower by Kenzo","m":"Kenzo","e":"Limpio, mullido y cosmético (violeta, flor de algodón y heliotropo)."},{"c":"221","f":"Afrutada / Floral","p":"Joy","m":"Dior","e":"Alegre, luminoso y sofisticado (naranja, rosa, melocotón y sándalo)."},{"c":"222","f":"Gourmand / Afrutada / Floral","p":"Oud Satin Mood","m":"M. Francis Kurkdjian","e":"Exótico, místico, oscuro y lujoso (oud, rosa, regaliz y vainilla)."},{"c":"223","f":"Almizcle / Oriental / Ámbar","p":"Mitzah / Ambre Sultan","m":"Dior / Serge Lutens","e":"Resinoso, señorial y espiritual (mirra, esencia de jara, cuero e iris)."},{"c":"224","f":"Empolvada / Floral","p":"Insolence","m":"Guerlain","e":"Ultra atalcado, cosmético, dulce y romántico (frambuesa, violeta y rosa)."},{"c":"225","f":"Oriental / Fresca","p":"Mon Guerlain","m":"Guerlain","e":"Relajante, equilibrado y empolvado (lavanda y vainilla)."},{"c":"226","f":"Ámbar / Floral / Afrutada","p":"Yes I Am Delicious","m":"Cacharel","e":"Cremoso, lácteo y goloso (grosella negra, sándalo, capuchino y caramelo)."},{"c":"227","f":"Chipre / Floral","p":"Idôle","m":"Lancôme","e":"Limpio, juvenil, moderno y almizclado (rosa y jazmín)."},{"c":"228","f":"Floral / Afrutada","p":"Paradoxe","m":"Prada","e":"Vanguardista, fresco y limpio (pera, neroli, azahar y benjuí)."},{"c":"229","f":"Floral / Acuosa / Gourmand","p":"Alien Goddess","m":"Mugler","e":"Radiante, tropical y de lujo solar (agua de coco, nardo, jazmín y vainilla)."},{"c":"301","f":"Afrutada / Floral","p":"Idôle Aura","m":"Lancôme","e":"Cristalino, romántico y orballado (pera, camelia, rosa y nenúfar)."},{"c":"302","f":"Gourmand / Ámbar","p":"Tobacco Vanille","m":"Tom Ford","e":"Opulento, denso y meloso (miel, chocolate, tabaco rubio y caramelo)."},{"c":"303","f":"Afrutada / Floral","p":"Mon Paris","m":"Yves Saint Laurent","e":"Elegante, chic y luminoso (pera, granada, jazmín y pachulí)."},{"c":"304","f":"Floral / Acuática","p":"L'Eau d'Issey","m":"Issey Miyake","e":"Minimalista, zen, fresco, limpio y floral."},{"c":"305","f":"Gourmand / Vainilla / Floral","p":"Soleil Blanc","m":"Tom Ford","e":"Paradisíaco, lácteo y de puro lujo (praliné, leche de coco y ámbar gris)."},{"c":"306","f":"Oriental-balsámica / Amaderada","p":"Legend Intense / Aventus","m":"Montblanc / Creed","e":"Fresco, masculino, tropical y leñoso (pera, piña, melón y cedro)."},{"c":"Yummy Pink","f":"Gourmand / Afrutada / Floral","p":"Yara Rosa","m":"Lattafa","e":"Tierno, coqueto y muy dulce (batido cremoso de malvavisco y fresa)."},{"c":"Fruta Prohibida","f":"Oriental / Afrutada / Especiada","p":"Hypnotic Poison","m":"Dior","e":"Denso, venenoso y magnético (cereza confitada, pachulí y cuero)."},{"c":"Jardín de Lágrimas","f":"Amaderada / Especiada / Ámbar","p":"Black Afgano","m":"Nasomatto","e":"Profundamente místico, ahumado y espiritual (incienso, guayaco y cipriol)."},{"c":"Matices de Negro","f":"Chipre / Floral / Cuero","p":"Gucci Guilty Absolute","m":"Gucci","e":"Nocturno, carnal y misterioso (grosella negra, rosa, rosa negra y sándalo)."},{"c":"Rubí Escarlata","f":"Gourmand / Ámbar","p":"Baccarat Rouge 540","m":"M. Francis Kurkdjian","e":"Lujo flotante, dulce y tridimensional (azafrán, caramelo quemado y musgo)."}];
 
-// ── CESTA ──
-let basket = JSON.parse(localStorage.getItem('tdb_basket') || '{}');
-// basket = { "101": { qty: 2 }, ... }
+// Estado de selección por producto
+const prodState = {}; // { id: { acabado:'mica'|'mano', vela:true|false, esencia:null|{c,p,m} } }
 
-function saveBasket() { localStorage.setItem('tdb_basket', JSON.stringify(basket)); }
+// ══ CESTA ══
+let basket = JSON.parse(localStorage.getItem('cs_basket') || '[]');
+// cada item: { uid, prodId, nombre, num, acabado, vela, esencia, precio, qty }
 
-function basketTotal() { return Object.values(basket).reduce((s, v) => s + v.qty, 0); }
+function saveBasket() { localStorage.setItem('cs_basket', JSON.stringify(basket)); }
+function basketTotal() { return basket.reduce((s,i) => s + i.precio * i.qty, 0); }
+function basketCount() { return basket.reduce((s,i) => s + i.qty, 0); }
 
-function updateBasketCount() {
-  document.getElementById('basket-count').textContent = basketTotal();
+function updateBasketBtn() {
+  document.getElementById('basket-count').textContent = basketCount();
 }
 
-function addToBasket(code) {
-  if (basket[code]) { basket[code].qty++; } else { basket[code] = { qty: 1 }; }
-  saveBasket(); updateBasketCount(); render(); renderBasket();
+function addToBasket(prodId) {
+  const p = PRODUCTS.find(x => x.id === prodId);
+  const st = prodState[prodId];
+  if (!st || !st.acabado || st.vela === undefined) return;
+  if (st.vela && !st.esencia) return;
+
+  const key = st.acabado + '_' + (st.vela ? 'con' : 'sin');
+  const precio = p.precios[key];
+  const uid = Date.now() + '_' + prodId;
+
+  basket.push({
+    uid,
+    prodId,
+    nombre: p.nombre,
+    num: p.num,
+    acabado: st.acabado === 'mica' ? 'Mica / Tinte' : 'Pintado a mano',
+    vela: st.vela,
+    esencia: st.vela ? { ...st.esencia } : null,
+    precio,
+    qty: 1
+  });
+
+  saveBasket();
+  updateBasketBtn();
+  if (document.getElementById('basket-panel').classList.contains('open')) renderBasket();
+  showToast('¡Añadido al pedido! 🛒');
+  // Reset estado
+  delete prodState[prodId];
+  renderCatalogo();
 }
 
-function changeQtyBasket(code, delta) {
-  if (!basket[code]) return;
-  basket[code].qty += delta;
-  if (basket[code].qty <= 0) delete basket[code];
-  saveBasket(); updateBasketCount(); render(); renderBasket();
+function removeBasketItem(uid) {
+  basket = basket.filter(i => i.uid !== uid);
+  saveBasket(); updateBasketBtn(); renderBasket();
 }
-
-function removeFromBasket(code) {
-  delete basket[code];
-  saveBasket(); updateBasketCount(); render(); renderBasket();
+function changeBasketQty(uid, delta) {
+  const item = basket.find(i => i.uid === uid);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) { removeBasketItem(uid); return; }
+  saveBasket(); updateBasketBtn(); renderBasket();
 }
-
 function clearBasket() {
-  if (!Object.keys(basket).length) return;
-  basket = {};
-  saveBasket(); updateBasketCount(); render(); renderBasket();
-  showToast('Cesta vaciada');
+  basket = []; saveBasket(); updateBasketBtn(); renderBasket(); showToast('Pedido vaciado');
 }
 
 function toggleBasket() {
-  const panel = document.getElementById('basket-panel');
-  panel.classList.contains('open') ? closeBasket() : openBasket();
+  document.getElementById('basket-panel').classList.contains('open') ? closeBasket() : openBasket();
 }
-function openBasket() {
-  renderBasket();
-  document.getElementById('basket-panel').classList.add('open');
-  document.getElementById('overlay').classList.add('show');
-}
-function closeBasket() {
-  document.getElementById('basket-panel').classList.remove('open');
-  document.getElementById('overlay').classList.remove('show');
-}
+function openBasket() { renderBasket(); document.getElementById('basket-panel').classList.add('open'); document.getElementById('overlay').classList.add('show'); }
+function closeBasket() { document.getElementById('basket-panel').classList.remove('open'); document.getElementById('overlay').classList.remove('show'); }
 
 function renderBasket() {
-  const listEl = document.getElementById('basket-list');
-  const totalEl = document.getElementById('basket-total');
-  const keys = Object.keys(basket);
-
-  if (!keys.length) {
-    listEl.innerHTML = '<div class="basket-empty-msg"><span>🛒</span>La cesta está vacía</div>';
-    totalEl.textContent = '';
-    return;
-  }
-
+  const el = document.getElementById('basket-list');
   const total = basketTotal();
-  totalEl.textContent = `${total} ${total === 1 ? 'artículo' : 'artículos'} seleccionados`;
+  document.getElementById('b-total').textContent = basket.length ? total + '€' : '';
+  document.getElementById('b-items-label').textContent = basket.length ? `${basketCount()} artículo${basketCount()!==1?'s':''}` : '';
 
-  listEl.innerHTML = keys.map(code => {
-    const d = D.find(x => x.c === code);
-    if (!d) return '';
-    const qty = basket[code].qty;
-    return `
-      <div class="basket-item">
-        <div class="b-code">${d.c}</div>
-        <div class="b-info">
-          <div class="b-name">${d.p}</div>
-          <div class="b-brand">${d.m}</div>
-          <div class="b-desc">${d.e}</div>
+  if (!basket.length) {
+    el.innerHTML = '<div class="b-empty"><span>🛒</span>El pedido está vacío</div>'; return;
+  }
+  el.innerHTML = basket.map(i => `
+    <div class="b-item">
+      <div class="b-item-top">
+        <div class="b-num">${i.num}</div>
+        <div style="flex:1">
+          <div class="b-iname">${i.nombre}</div>
+          <div class="b-detail">${i.acabado} · ${i.vela ? 'Con vela' : 'Sin vela'}</div>
+          ${i.esencia ? `<div class="b-esencia">🕯️ ${i.esencia.c} · ${i.esencia.p} — ${i.esencia.m}</div>` : ''}
+          <div class="b-price">${i.precio}€ × ${i.qty} = ${i.precio * i.qty}€</div>
         </div>
-        <div class="b-qty-wrap">
-          <button class="b-qty-btn" onclick="changeQtyBasket('${code}',-1)">−</button>
-          <div class="b-qty">${qty}</div>
-          <button class="b-qty-btn" onclick="changeQtyBasket('${code}',1)">+</button>
-        </div>
-        <button class="b-remove" onclick="removeFromBasket('${code}')">✕</button>
-      </div>`;
-  }).join('');
+        <button class="b-remove" onclick="removeBasketItem('${i.uid}')">✕</button>
+      </div>
+      <div class="b-qty-row">
+        <button class="bq-btn" onclick="changeBasketQty('${i.uid}',-1)">−</button>
+        <div class="bq-num">${i.qty}</div>
+        <button class="bq-btn" onclick="changeBasketQty('${i.uid}',1)">+</button>
+      </div>
+    </div>`).join('');
 }
 
 function buildShareText() {
-  const keys = Object.keys(basket);
-  if (!keys.length) return '';
-  const lines = keys.map(code => {
-    const d = D.find(x => x.c === code);
-    if (!d) return '';
-    const qty = basket[code].qty;
-    return `🕯️ [${d.c}] ${d.p} — ${d.m}\n   ${d.f}\n   ${d.e}${qty > 1 ? `\n   Cantidad: ${qty}` : ''}`;
+  if (!basket.length) return '';
+  const lines = basket.map(i => {
+    let t = `🕯️ ${i.num} — ${i.nombre}\n   ${i.acabado} · ${i.vela?'Con vela':'Sin vela'}`;
+    if (i.esencia) t += `\n   Esencia: ${i.esencia.c} · ${i.esencia.p} (${i.esencia.m})`;
+    t += `\n   ${i.precio}€${i.qty>1?' × '+i.qty+' = '+i.precio*i.qty+'€':''}`;
+    return t;
   });
-  return `*Mi selección · Terre de Bougies*\n\n${lines.join('\n\n')}`;
+  const total = basketTotal();
+  return `*Mi pedido · Clay Soul* 🕯️\n\n${lines.join('\n\n')}\n\n*Total: ${total}€*\n\n_@claysoul_handmade_`;
 }
-
 function shareBasket() {
-  const text = buildShareText();
-  if (!text) { showToast('La cesta está vacía'); return; }
-  if (navigator.share) {
-    navigator.share({ text }).catch(() => {});
-  } else {
-    copyToClipboard(text);
-    showToast('¡Texto copiado! Pégalo donde quieras 📋');
-  }
+  const t = buildShareText(); if (!t) { showToast('El pedido está vacío'); return; }
+  if (navigator.share) navigator.share({ text: t }).catch(()=>{});
+  else { copyToClipboard(t); showToast('¡Texto copiado! Pégalo donde quieras 📋'); }
 }
-
 function copyBasket() {
-  const text = buildShareText();
-  if (!text) { showToast('La cesta está vacía'); return; }
-  copyToClipboard(text);
-  showToast('¡Copiado al portapapeles! 📋');
+  const t = buildShareText(); if (!t) { showToast('El pedido está vacío'); return; }
+  copyToClipboard(t); showToast('¡Copiado al portapapeles! 📋');
 }
-
-function copyToClipboard(text) {
-  if (navigator.clipboard) {
-    navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
-  } else { fallbackCopy(text); }
+function copyToClipboard(t) {
+  if (navigator.clipboard) navigator.clipboard.writeText(t).catch(()=>fallbackCopy(t));
+  else fallbackCopy(t);
 }
-function fallbackCopy(text) {
-  const ta = document.createElement('textarea');
-  ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
-  document.body.appendChild(ta); ta.select(); document.execCommand('copy');
-  document.body.removeChild(ta);
+function fallbackCopy(t) {
+  const ta = document.createElement('textarea'); ta.value=t; ta.style.position='fixed'; ta.style.opacity='0';
+  document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
 }
-
 let toastTimer;
 function showToast(msg) {
-  const t = document.getElementById('toast');
-  t.textContent = msg; t.classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+  const el = document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(()=>el.classList.remove('show'), 2200);
 }
 
-// ── BUSCADOR ──
-const qEl     = document.getElementById('q');
-const listEl  = document.getElementById('list');
-const nEl     = document.getElementById('n');
-const chipsEl = document.getElementById('chips');
-const clearBtn= document.getElementById('clear');
-const tabsEl  = document.getElementById('tabs');
-let activeFilter = '', mode = 'marca';
+// ══ CATÁLOGO ══
+function getPrice(prodId) {
+  const p = PRODUCTS.find(x => x.id === prodId);
+  const st = prodState[prodId];
+  if (!st || !st.acabado || st.vela === undefined) return null;
+  const key = st.acabado + '_' + (st.vela ? 'con' : 'sin');
+  return p.precios[key];
+}
+
+function setOpt(prodId, field, val) {
+  if (!prodState[prodId]) prodState[prodId] = {};
+  prodState[prodId][field] = val;
+  if (field === 'vela' && val === false) prodState[prodId].esencia = null;
+  updateProdCard(prodId);
+}
+
+function setEsencia(prodId, esencia) {
+  if (!prodState[prodId]) prodState[prodId] = {};
+  prodState[prodId].esencia = esencia;
+  updateProdCard(prodId);
+}
+
+function updateProdCard(prodId) {
+  const el = document.getElementById('pcard-' + prodId);
+  if (!el) return;
+  const p = PRODUCTS.find(x => x.id === prodId);
+  el.innerHTML = prodCardInner(p);
+}
+
+function prodCardInner(p) {
+  const st = prodState[p.id] || {};
+  const precio = getPrice(p.id);
+  const canAdd = st.acabado && st.vela !== undefined && (!st.vela || st.esencia);
+
+  const acabadoRow = `
+    <div class="opt-group">
+      <div class="opt-label">Acabado</div>
+      <div class="opt-row">
+        <button class="opt-btn${st.acabado==='mica'?' on':''}" onclick="setOpt(${p.id},'acabado','mica')">Mica / Tinte<span class="opt-price">${p.precios.mica_sin}€ – ${p.precios.mica_con}€</span></button>
+        <button class="opt-btn${st.acabado==='mano'?' on':''}" onclick="setOpt(${p.id},'acabado','mano')">Pintado a mano<span class="opt-price">${p.precios.mano_sin}€ – ${p.precios.mano_con}€</span></button>
+      </div>
+    </div>`;
+
+  const velaRow = `
+    <div class="opt-group">
+      <div class="opt-label">Vela</div>
+      <div class="opt-row">
+        <button class="opt-btn${st.vela===false?' on':''}" onclick="setOpt(${p.id},'vela',false)">Sin vela<span class="opt-price">${st.acabado==='mano'?p.precios.mano_sin:p.precios.mica_sin}€</span></button>
+        <button class="opt-btn${st.vela===true?' on':''}" onclick="setOpt(${p.id},'vela',true)">Con vela<span class="opt-price">${st.acabado==='mano'?p.precios.mano_con:p.precios.mica_con}€</span></button>
+      </div>
+    </div>`;
+
+  let esenciaBlock = '';
+  if (st.vela === true) {
+    if (st.esencia) {
+      esenciaBlock = `
+        <div class="esencia-pick">
+          <div class="esencia-pick-label">🕯️ Esencia elegida</div>
+          <div class="esencia-chosen-pill" onclick="clearEsencia(${p.id})">
+            <div class="eo-code">${st.esencia.c}</div>
+            <div class="ecp-text">${st.esencia.p} — ${st.esencia.m}</div>
+            <div class="ecp-change">Cambiar</div>
+          </div>
+        </div>`;
+    } else {
+      esenciaBlock = `
+        <div class="esencia-pick">
+          <div class="esencia-pick-label">🕯️ Elige una esencia</div>
+          <div class="esencia-search-wrap">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="17" y1="17" x2="22" y2="22"/></svg>
+            <input class="esencia-input" type="search" inputmode="search" placeholder="Buscar esencia…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+              oninput="filterEsencias(this, ${p.id})" onfocus="filterEsencias(this, ${p.id})">
+          </div>
+          <div class="esencia-results" id="eres-${p.id}">
+            ${esenciaListHTML(p.id, '')}
+          </div>
+        </div>`;
+    }
+  }
+
+  const addBtn = `<button class="btn-add-prod" ${canAdd?'':'disabled'} onclick="addToBasket(${p.id})">
+    🛒 ${canAdd ? 'Añadir al pedido · ' + precio + '€' : 'Completa las opciones'}
+  </button>`;
+
+  return `
+    <div class="prod-badge">${p.num}</div>
+    <div class="prod-body">
+      <div class="prod-name">${p.nombre}</div>
+      <div class="prod-wax">📏 ${p.cera}</div>
+      <div class="prod-desc">${p.desc}</div>
+      ${acabadoRow}
+      ${st.acabado ? velaRow : ''}
+      ${esenciaBlock}
+      ${addBtn}
+    </div>`;
+}
+
+function clearEsencia(prodId) {
+  if (!prodState[prodId]) return;
+  prodState[prodId].esencia = null;
+  updateProdCard(prodId);
+}
+
+function filterEsencias(input, prodId) {
+  const el = document.getElementById('eres-' + prodId);
+  if (el) el.innerHTML = esenciaListHTML(prodId, input.value);
+}
+
+const normE = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+
+function esenciaListHTML(prodId, q) {
+  const words = normE(q).split(/\s+/).filter(Boolean);
+  const results = ESENCIAS.filter(e => words.every(w => normE(`${e.c} ${e.p} ${e.m} ${e.f}`).includes(w)));
+  if (!results.length) return '<div style="padding:10px;font-size:13px;opacity:.5">Sin resultados</div>';
+  return results.slice(0, 20).map(e => `
+    <div class="esencia-opt" onclick="setEsencia(${prodId}, {c:'${e.c.replace(/'/g,"\\'")}',p:'${e.p.replace(/'/g,"\\'")}',m:'${e.m.replace(/'/g,"\\'")}',f:'${e.f.replace(/'/g,"\\'")}',e:'${e.e.replace(/'/g,"\\'")}'})">
+      <div class="eo-code">${e.c}</div>
+      <div class="eo-info">
+        <div class="eo-name">${e.p}</div>
+        <div class="eo-brand">${e.m} · ${e.f}</div>
+      </div>
+    </div>`).join('');
+}
+
+function renderCatalogo() {
+  const el = document.getElementById('cat-list');
+  const modelos = PRODUCTS.filter(p => p.tipo === 'modelo');
+  const conjuntos = PRODUCTS.filter(p => p.tipo === 'conjunto');
+  el.innerHTML = `
+    <div class="group-label">Modelos individuales</div>
+    ${modelos.map(p => `<div class="prod-card" id="pcard-${p.id}">${prodCardInner(p)}</div>`).join('')}
+    <div class="group-label" style="margin-top:8px">Conjuntos</div>
+    ${conjuntos.map(p => `<div class="prod-card" id="pcard-${p.id}">${prodCardInner(p)}</div>`).join('')}
+  `;
+}
+
+// ══ ESENCIAS ══
+const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+let activeFilter = '';
 
 function buildChips() {
-  let items = mode === 'marca'
-    ? [...new Set(D.flatMap(d => d.m.split(' / ').map(x => x.trim())))].sort((a,b) => a.localeCompare(b))
-    : [...new Set(D.flatMap(d => d.f.split('/').map(x => x.trim())))].sort((a,b) => a.localeCompare(b));
-  activeFilter = '';
-  chipsEl.innerHTML = '<button class="chip on" data-v="">Todas</button>' +
-    items.map(v => `<button class="chip" data-v="${v}">${v}</button>`).join('');
+  const brands = [...new Set(ESENCIAS.flatMap(d => d.m.split(' / ').map(x => x.trim())))].sort((a,b)=>a.localeCompare(b));
+  const chips = document.getElementById('chips');
+  chips.innerHTML = '<button class="chip on" data-v="">Todas</button>' +
+    brands.map(b=>`<button class="chip" data-v="${b}">${b}</button>`).join('');
 }
-
-chipsEl.addEventListener('click', e => {
-  const btn = e.target.closest('.chip'); if (!btn) return;
+document.getElementById('chips').addEventListener('click', e => {
+  const btn = e.target.closest('.chip'); if(!btn) return;
   activeFilter = btn.dataset.v;
-  [...chipsEl.children].forEach(c => c.classList.toggle('on', c.dataset.v === activeFilter));
-  render();
+  [...document.getElementById('chips').children].forEach(c => c.classList.toggle('on', c.dataset.v === activeFilter));
+  renderEsencias();
 });
-tabsEl.addEventListener('click', e => {
-  const btn = e.target.closest('.tab'); if (!btn) return;
-  mode = btn.dataset.mode;
-  [...tabsEl.children].forEach(t => t.classList.toggle('on', t.dataset.mode === mode));
-  buildChips(); render();
-});
-qEl.addEventListener('input', () => { clearBtn.classList.toggle('visible', qEl.value.length > 0); render(); });
-clearBtn.addEventListener('click', () => { qEl.value=''; clearBtn.classList.remove('visible'); qEl.focus(); render(); });
+
+const qEl = document.getElementById('q');
+const clearBtn = document.getElementById('clear');
+qEl.addEventListener('input', () => { clearBtn.classList.toggle('visible', qEl.value.length>0); renderEsencias(); });
+clearBtn.addEventListener('click', () => { qEl.value=''; clearBtn.classList.remove('visible'); qEl.focus(); renderEsencias(); });
 
 function hl(text, words) {
   if (!words.length) return text;
-  const nt = norm(text); let out='', i=0; const idx=[];
-  words.forEach(x => { let p=nt.indexOf(x); while(p>-1){idx.push([p,p+x.length]);p=nt.indexOf(x,p+1);} });
+  const nt=norm(text); let out='',i=0; const idx=[];
+  words.forEach(x=>{ let p=nt.indexOf(x); while(p>-1){idx.push([p,p+x.length]);p=nt.indexOf(x,p+1);} });
   idx.sort((a,b)=>a[0]-b[0]);
   idx.forEach(([a,b])=>{ if(a<i)return; out+=text.slice(i,a)+'<mark>'+text.slice(a,b)+'</mark>'; i=b; });
   return out+text.slice(i);
 }
 
-function cardHTML(d, words) {
-  const accent = getAccent(d.f);
-  const inBasket = !!basket[d.c];
-  const qty = basket[d.c]?.qty || 1;
-  return `
-    <div class="card${inBasket?' selected':''}" style="border-left-color:${accent}" id="card-${d.c}">
-      <div class="top">
-        <div class="code">${hl(d.c, words)}</div>
-        <div class="info">
-          <div class="p">${hl(d.p, words)}</div>
-          <div class="m">${hl(d.m, words)}</div>
-        </div>
-      </div>
-      <div class="f">${hl(d.f, words)}</div>
-      <div class="e">${hl(d.e, words)}</div>
-      <div class="card-actions">
-        <div class="qty-wrap">
-          <button class="qty-btn minus" onclick="changeCardQty('${d.c}',-1)">−</button>
-          <div class="qty-num" id="qty-${d.c}">${inBasket ? basket[d.c].qty : 1}</div>
-          <button class="qty-btn" onclick="changeCardQty('${d.c}',1)">+</button>
-        </div>
-        <button class="add-btn${inBasket?' added':''}" onclick="toggleCard('${d.c}')">
-          ${inBasket ? '✓ En cesta' : '+ Añadir'}
-        </button>
-      </div>
-    </div>`;
-}
-
-// Gestión de cantidad en la card sin re-renderizar todo
-let cardQty = {}; // qty temporal por código antes de añadir
-
-function changeCardQty(code, delta) {
-  if (basket[code]) {
-    // Ya está en cesta, modificar directamente
-    changeQtyBasket(code, delta);
-  } else {
-    // Aún no en cesta, ajustar qty local
-    if (!cardQty[code]) cardQty[code] = 1;
-    cardQty[code] = Math.max(1, cardQty[code] + delta);
-    const el = document.getElementById(`qty-${code}`);
-    if (el) el.textContent = cardQty[code];
-  }
-}
-
-function toggleCard(code) {
-  if (basket[code]) {
-    removeFromBasket(code);
-    showToast('Eliminado de la cesta');
-  } else {
-    const qty = cardQty[code] || 1;
-    basket[code] = { qty };
-    delete cardQty[code];
-    saveBasket(); updateBasketCount();
-    // Actualizar solo esta card sin re-render completo
-    const card = document.getElementById(`card-${code}`);
-    if (card) {
-      card.classList.add('selected');
-      const btn = card.querySelector('.add-btn');
-      if (btn) { btn.textContent = '✓ En cesta'; btn.classList.add('added'); }
-    }
-    if (document.getElementById('basket-panel').classList.contains('open')) renderBasket();
-    showToast('¡Añadido a la cesta! 🛒');
-  }
-}
-
-function render() {
+function renderEsencias() {
   const words = norm(qEl.value).split(/\s+/).filter(Boolean);
-  const results = D.filter(d => {
-    const mf = !activeFilter || (mode==='marca' ? d.m.includes(activeFilter) : d.f.split('/').map(x=>x.trim()).includes(activeFilter));
+  const results = ESENCIAS.filter(d => {
+    const mf = !activeFilter || d.m.includes(activeFilter);
     return mf && words.every(x => norm(`${d.c} ${d.p} ${d.m} ${d.f} ${d.e}`).includes(x));
   });
-  nEl.textContent = `${results.length} / ${D.length}`;
-  if (!results.length) { listEl.innerHTML='<div class="empty"><span>🔍</span>Sin resultados</div>'; return; }
-
-  if (!words.length && !activeFilter) {
-    const groups = {'100':[],'200':[],'300':[],'Colección especial':[]};
-    results.forEach(d => {
-      const n = parseInt(d.c);
-      if (n>=100&&n<200) groups['100'].push(d);
-      else if (n>=200&&n<300) groups['200'].push(d);
-      else if (n>=300&&n<400) groups['300'].push(d);
-      else groups['Colección especial'].push(d);
-    });
-    listEl.innerHTML = Object.entries(groups).filter(([,i])=>i.length)
-      .map(([label,items])=>`<div class="group-label">Serie ${label}</div>${items.map(d=>cardHTML(d,words)).join('')}`).join('');
-  } else {
-    listEl.innerHTML = results.map(d => cardHTML(d, words)).join('');
-  }
+  document.getElementById('n').textContent = `${results.length} / ${ESENCIAS.length} esencias`;
+  const el = document.getElementById('ese-list');
+  if (!results.length) { el.innerHTML='<div class="empty"><span>🔍</span>Sin resultados</div>'; return; }
+  el.innerHTML = `<main style="padding:14px 12px;padding-bottom:max(100px,calc(env(safe-area-inset-bottom) + 80px))">` +
+    results.map(d => `
+      <div class="card-e" style="border-left-color:${eColor(d.f)}">
+        <div class="ce-top">
+          <div class="ce-code">${hl(d.c,words)}</div>
+          <div class="ce-info">
+            <div class="ce-p">${hl(d.p,words)}</div>
+            <div class="ce-m">${hl(d.m,words)}</div>
+          </div>
+        </div>
+        <div class="ce-f">${hl(d.f,words)}</div>
+        <div class="ce-e">${hl(d.e,words)}</div>
+      </div>`).join('') + '</main>';
 }
 
-updateBasketCount();
+const FC = {'Floral':'#d4789a','Oriental':'#c97a3a','Amaderada':'#8a6a3a','Gourmand':'#b05090','Chipre':'#6a9a6a','Acuática':'#4a90b8','Almizcle':'#9a8a7a','Vainilla':'#c09040','Afrutada':'#c06040','Aldehídica':'#8070a0','Aromática':'#5a8a60','Empolvada':'#c0a0b0','Ámbar':'#b07830'};
+const eColor = f => FC[f.split('/')[0].trim()] || '#c9943a';
+
+// ══ NAVEGACIÓN ══
+document.getElementById('page-tabs').addEventListener('click', e => {
+  const btn = e.target.closest('.page-tab'); if (!btn) return;
+  const p = btn.dataset.p;
+  [...document.getElementById('page-tabs').children].forEach(t => t.classList.toggle('on', t.dataset.p === p));
+  document.querySelectorAll('.page').forEach(pg => pg.classList.toggle('active', pg.id === 'page-' + p));
+});
+
+// ══ INIT ══
+updateBasketBtn();
+renderCatalogo();
 buildChips();
-render();
+renderEsencias();
 </script>
 </body>
 </html>
