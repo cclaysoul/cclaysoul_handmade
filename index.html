@@ -472,8 +472,15 @@ function getPrice(prodId) {
 
 function setOpt(prodId, field, val) {
   if (!prodState[prodId]) prodState[prodId] = {};
-  prodState[prodId][field] = val;
-  if (field === 'vela' && val === false) prodState[prodId].esencia = null;
+  // Si ya está seleccionado, deseleccionar
+  if (prodState[prodId][field] === val) {
+    prodState[prodId][field] = undefined;
+    if (field === 'acabado') { prodState[prodId].vela = undefined; prodState[prodId].esencia = null; }
+    if (field === 'vela') prodState[prodId].esencia = null;
+  } else {
+    prodState[prodId][field] = val;
+    if (field === 'vela' && val === false) prodState[prodId].esencia = null;
+  }
   updateProdCard(prodId);
 }
 
