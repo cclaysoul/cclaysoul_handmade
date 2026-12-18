@@ -133,6 +133,11 @@
       transition:transform .12s;
     }
     .prod-card:active { transform:scale(.99); }
+    .prod-img {
+      width:100%; aspect-ratio:4/3; object-fit:cover;
+      display:block; border-radius:var(--r) var(--r) 0 0;
+      background:#ede3d6;
+    }
     .prod-badge {
       display:inline-block; background:var(--gold); color:#1a1008;
       font-size:11px; font-weight:800; padding:3px 10px; border-radius:0 0 10px 0;
@@ -309,17 +314,18 @@
 
 <script>
 // ══ DATOS PRODUCTOS ══
+const BASE = 'https://cclaysoul.github.io/cclaysoul_handmade/imgs/';
 const PRODUCTS = [
-  { id:1,  tipo:'modelo',   num:'Modelo 1',  nombre:'Cuenco marmolado',          cera:'126g de cera', desc:'Cuenco amplio de borde orgánico, con vetas amarillas sobre fondo crema.', precios:{mica_sin:15,mica_con:25,mano_sin:19,mano_con:29} },
-  { id:2,  tipo:'modelo',   num:'Modelo 2',  nombre:'Vaso redondo con tapa',      cera:'35g de cera',  desc:'Vaso redondo con tapa, en tonos beige marmolados.',                        precios:{mica_sin:9, mica_con:17,mano_sin:12,mano_con:20} },
-  { id:3,  tipo:'modelo',   num:'Modelo 3',  nombre:'Vaso estriado rosa',         cera:'27g de cera',  desc:'Vaso estriado en rosa empolvado, con relieve suave.',                      precios:{mica_sin:8, mica_con:16,mano_sin:11,mano_con:19} },
-  { id:4,  tipo:'modelo',   num:'Modelo 4',  nombre:'Cajitas cuadradas con tapa', cera:'49g de cera',  desc:'Cajita cuadrada con tapa en gris piedra. Con vela perfuma; sin vela, queda como joyero.', precios:{mica_sin:10,mica_con:18,mano_sin:13,mano_con:21} },
-  { id:5,  tipo:'modelo',   num:'Modelo 5',  nombre:'Cuenco blanco',              cera:'48g de cera',  desc:'Cuenco blanco pequeño, de líneas suaves y superficie mate.',               precios:{mica_sin:10,mica_con:18,mano_sin:13,mano_con:21} },
-  { id:6,  tipo:'modelo',   num:'Modelo 6',  nombre:'Vaso blanco con tapa',       cera:'131g de cera', desc:'Vaso blanco con tapa y asa, de tamaño generoso.',                          precios:{mica_sin:16,mica_con:26,mano_sin:20,mano_con:30} },
-  { id:7,  tipo:'modelo',   num:'Modelo 7',  nombre:'Vaso estriado verde y dorado',cera:'135g de cera',desc:'Vaso estriado en verde, con detalles dorados.',                            precios:{mica_sin:17,mica_con:27,mano_sin:21,mano_con:31} },
-  { id:8,  tipo:'conjunto', num:'Conjunto 8',nombre:'Vaso con tapa y cuenco estriado',cera:'27g de cera',desc:'Bandeja ovalada + Vaso con tapa + Cuenco estriado pequeño. Vela en el cuenco estriado.', precios:{mica_sin:28,mica_con:33,mano_sin:34,mano_con:39} },
-  { id:9,  tipo:'conjunto', num:'Conjunto 9',nombre:'Cuenco y cajita con tapa',   cera:'49g de cera',  desc:'Bandeja ovalada + Cuenco + Cajita cuadrada con tapa. Vela en la cajita.',  precios:{mica_sin:30,mica_con:37,mano_sin:36,mano_con:43} },
-  { id:10, tipo:'conjunto', num:'Conjunto 10',nombre:'Vaso estriado y cajita con tapa',cera:'49g de cera',desc:'Bandeja ovalada + Vaso estriado + Cajita cuadrada con tapa. Ejemplo en pintado a mano azul con dorado. Vela en la cajita.', precios:{mica_sin:32,mica_con:39,mano_sin:38,mano_con:45} },
+  { id:1,  tipo:'modelo',   num:'Modelo 1',  nombre:'Cuenco marmolado',           img:BASE+'modelo1.jpg',   cera:'126g de cera', desc:'Cuenco amplio de borde orgánico, con vetas amarillas sobre fondo crema.', precios:{mica_sin:15,mica_con:25,mano_sin:19,mano_con:29} },
+  { id:2,  tipo:'modelo',   num:'Modelo 2',  nombre:'Vaso redondo con tapa',       img:BASE+'modelo2.jpg',   cera:'35g de cera',  desc:'Vaso redondo con tapa, en tonos beige marmolados.',                        precios:{mica_sin:9, mica_con:17,mano_sin:12,mano_con:20} },
+  { id:3,  tipo:'modelo',   num:'Modelo 3',  nombre:'Vaso estriado rosa',          img:BASE+'modelo3.jpg',   cera:'27g de cera',  desc:'Vaso estriado en rosa empolvado, con relieve suave.',                      precios:{mica_sin:8, mica_con:16,mano_sin:11,mano_con:19} },
+  { id:4,  tipo:'modelo',   num:'Modelo 4',  nombre:'Cajitas cuadradas con tapa',  img:BASE+'modelo4.jpg',   cera:'49g de cera',  desc:'Cajita cuadrada con tapa en gris piedra. Con vela perfuma; sin vela, queda como joyero.', precios:{mica_sin:10,mica_con:18,mano_sin:13,mano_con:21} },
+  { id:5,  tipo:'modelo',   num:'Modelo 5',  nombre:'Cuenco blanco',               img:BASE+'modelo5.jpg',   cera:'48g de cera',  desc:'Cuenco blanco pequeño, de líneas suaves y superficie mate.',               precios:{mica_sin:10,mica_con:18,mano_sin:13,mano_con:21} },
+  { id:6,  tipo:'modelo',   num:'Modelo 6',  nombre:'Vaso blanco con tapa',        img:BASE+'modelo6.jpg',   cera:'131g de cera', desc:'Vaso blanco con tapa y asa, de tamaño generoso.',                          precios:{mica_sin:16,mica_con:26,mano_sin:20,mano_con:30} },
+  { id:7,  tipo:'modelo',   num:'Modelo 7',  nombre:'Vaso estriado verde y dorado', img:BASE+'modelo7.jpg',  cera:'135g de cera', desc:'Vaso estriado en verde, con detalles dorados.',                            precios:{mica_sin:17,mica_con:27,mano_sin:21,mano_con:31} },
+  { id:8,  tipo:'conjunto', num:'Conjunto 8',nombre:'Vaso con tapa y cuenco estriado', img:BASE+'conjunto8.jpg', cera:'27g de cera', desc:'Bandeja ovalada + Vaso con tapa + Cuenco estriado pequeño. Vela en el cuenco estriado.', precios:{mica_sin:28,mica_con:33,mano_sin:34,mano_con:39} },
+  { id:9,  tipo:'conjunto', num:'Conjunto 9',nombre:'Cuenco y cajita con tapa',    img:BASE+'conjunto9.jpg',  cera:'49g de cera',  desc:'Bandeja ovalada + Cuenco + Cajita cuadrada con tapa. Vela en la cajita.',  precios:{mica_sin:30,mica_con:37,mano_sin:36,mano_con:43} },
+  { id:10, tipo:'conjunto', num:'Conjunto 10',nombre:'Vaso estriado y cajita con tapa', img:BASE+'conjunto10.jpg', cera:'49g de cera', desc:'Bandeja ovalada + Vaso estriado + Cajita cuadrada con tapa. Ejemplo en pintado a mano azul con dorado. Vela en la cajita.', precios:{mica_sin:32,mica_con:39,mano_sin:38,mano_con:45} },
 ];
 
 // ══ DATOS ESENCIAS ══
@@ -540,6 +546,7 @@ function prodCardInner(p) {
   </button>`;
 
   return `
+    <img class="prod-img" src="${p.img}" alt="${p.nombre}" loading="lazy">
     <div class="prod-badge">${p.num}</div>
     <div class="prod-body">
       <div class="prod-name">${p.nombre}</div>
